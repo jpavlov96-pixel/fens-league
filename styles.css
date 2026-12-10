@@ -862,7 +862,7 @@ img { display: block; }
 
 .leaderboard__unit {
   align-self: flex-end;
-  width: 11px;
+  /* sized by its text (it was 11px for the Bulgarian "т."; the English "pt" spilled out) */
   font-size: 13px;
   line-height: normal;
 }
