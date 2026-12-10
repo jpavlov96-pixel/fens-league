@@ -72,7 +72,7 @@ img { display: block; }
   right: 0;
   height: 180px;
   /* centred on x 187 of the 375px frame, radii 243 × 116.64 */
-  background: radial-gradient(243px 116.64px at calc(50% - 0.5px) 0, #e42313 0%, #171818 100%);
+  background: radial-gradient(243px 116.64px at calc(50% - 0.5px) 0, #4a7c59 0%, #171818 100%);
 }
 
 /* ---------- Mobile-Header-LogIn (238:6772) ---------- */
