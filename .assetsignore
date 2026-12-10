@@ -11,3 +11,6 @@ tools
 RULES.md
 docs
 demos
+wrangler.jsonc
+.agents
+.git

@@ -1,0 +1,9 @@
+// Cloudflare Worker settings: a static site served straight from this folder.
+// Needed by Cloudflare's preview builds (branches other than main); .assetsignore keeps notes and dev files off the site.
+{
+  "name": "fens-league",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "."
+  }
+}
