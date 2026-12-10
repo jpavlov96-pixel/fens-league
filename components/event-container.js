@@ -43,6 +43,8 @@
 (function () {
   var ASSETS = 'assets/lobby-main/';
   var MAX_SCORE = 20;
+  var L = window.fensEn || { on: false, team: function (n) { return n; }, date: function (d) { return d; }, t: function (bg) { return bg; } };
+  var tx = L.t; // English on English pages (components/lang.js)
 
   function esc(text) {
     return String(text).replace(/[&<>"]/g, function (c) {
@@ -149,11 +151,11 @@
             '<span class="event__rest-cards" aria-hidden="true">' +
               '<span class="event__rest-back"><img src="' + C + 'b-small.webp" alt=""></span>' +
               '<span class="event__rest-front"><img src="' + C + 'rest-small.webp" alt="">' +
-                '<span class="event__rest-name">ПОЧИВКА</span></span>' +
+                '<span class="event__rest-name">' + tx('ПОЧИВКА', 'REST') + '</span></span>' +
             '</span>' +
             '<div class="event__rest-text">' +
-              '<p class="event__rest-title">Днес гледаш от трибуните.</p>' +
-              '<p class="event__rest-note">Пропускаш кръга, <b>вземаш +1т</b>.<br>и пазиш серията си. Нито един<br>отбор не се изразходва.</p>' +
+              '<p class="event__rest-title">' + tx('Днес гледаш от трибуните.', 'Today you watch from the stands.') + '</p>' +
+              '<p class="event__rest-note">' + tx('Пропускаш кръга, <b>вземаш +1т</b>.<br>и пазиш серията си. Нито един<br>отбор не се изразходва.', 'You skip the round, <b>take +1pt</b><br>and keep your streak. No team<br>is used up.') + '</p>' +
             '</div>' +
           '</div>';
         return;
@@ -164,17 +166,17 @@
           '<div class="event event--empty">' +
             '<img class="event__empty-bgr" src="' + ASSETS + 'event-empty-bgr.png" alt="">' +
             '<div class="event__empty-head">' +
-              '<p class="event__empty-title">Топката е в твоето поле.</p>' +
-              '<p class="event__empty-note">' + esc(this._get('note', 'Избери един мач от Кръг 7.')) + '</p>' +
+              '<p class="event__empty-title">' + tx('Топката е в твоето поле.', 'The ball is in your court.') + '</p>' +
+              '<p class="event__empty-note">' + esc(this._get('note', tx('Избери един мач от Кръг 7.', 'Pick one match from Round 7.'))) + '</p>' +
             '</div>' +
-            '<button class="event__primary-btn" type="button" data-predict>Прогнозирай</button>' +
+            '<button class="event__primary-btn" type="button" data-predict>' + tx('Прогнозирай', 'Predict') + '</button>' +
           '</div>';
         return;
       }
       var correctScore = this._get('variant', 'match-outcome') === 'correct-score';
       var locked = this._get('state', 'default') === 'locked';
-      var home = this._get('home', 'ЦСКА');
-      var away = this._get('away', 'Лудогорец Разград');
+      var home = L.team(this._get('home', 'ЦСКА'));
+      var away = L.team(this._get('away', 'Лудогорец Разград'));
       var pick = this._get('pick', 'home');
       var dis = locked ? ' disabled' : '';
 
@@ -183,7 +185,7 @@
         // the slot is the span; the image inside keeps its own proportions (see the CSS)
         var used = self0._get(side + '-used', '');
         return '<span class="event__crest' + (used ? ' event__crest--used' : '') + '"><img src="' + esc(src) + '" alt="' + esc(name) + '">' +
-          (used ? '<span class="event__crest-used event__crest-used--' + side + '">' + esc(used) + '</span>' : '') + '</span>';
+          (used ? '<span class="event__crest-used event__crest-used--' + side + '">' + esc(L.on ? used.replace('К', 'R') : used) + '</span>' : '') + '</span>';
       }
 
       // a used team can't be picked to win unless "Повторен избор" is on (allow-used): its
@@ -201,9 +203,9 @@
       function arrows(side, name) {
         var atZero = self._score(side + '-score', side === 'home' ? 3 : 0) === 0;
         return '<div class="event__arrows">' +
-          '<button class="event__arrow-btn" type="button" data-score="' + side + '" data-step="-1" aria-label="' + esc(name) + ': по-малко голове"' + (atZero ? ' disabled' : '') + '>' +
+          '<button class="event__arrow-btn" type="button" data-score="' + side + '" data-step="-1" aria-label="' + esc(name) + tx(': по-малко голове', ': fewer goals') + '"' + (atZero ? ' disabled' : '') + '>' +
             '<span class="event__arrow-icon event__arrow-icon--down"><img src="' + ASSETS + 'arrow-btn-chevron-down.svg" alt=""></span></button>' +
-          '<button class="event__arrow-btn" type="button" data-score="' + side + '" data-step="1" aria-label="' + esc(name) + ': повече голове">' +
+          '<button class="event__arrow-btn" type="button" data-score="' + side + '" data-step="1" aria-label="' + esc(name) + tx(': повече голове', ': more goals') + '">' +
             '<span class="event__arrow-icon"><img src="' + ASSETS + 'arrow-btn-chevron-up.svg" alt=""></span></button>' +
           '</div>';
       }
@@ -214,7 +216,7 @@
             '<span class="event__score-num">' + this._score('home-score', 3) + '</span>' +
             '<span class="event__score-colon">:</span>' +
             '<span class="event__score-num">' + this._score('away-score', 0) + '</span></div>'
-        : '<span class="event__vs' + (pick === 'draw' ? ' event__vs--draw' : '') + '">' + (pick === 'draw' ? 'Равен' : 'vs') + '</span>';
+        : '<span class="event__vs' + (pick === 'draw' ? ' event__vs--draw' : '') + '">' + (pick === 'draw' ? tx('Равен', 'Draw') : 'vs') + '</span>';
 
       // Buttons row: the arrows only in Correct Score, Default; the team buttons otherwise
       var buttons = correctScore && !locked
@@ -224,10 +226,10 @@
       // market-change-btn: offers the other variant; Locked (both variants) says it's locked
       var market = locked
         ? '<button class="event__market-btn is-locked" type="button" disabled>' +
-            '<span class="event__market-text">Заключен<br>за прогнози</span></button>'
+            '<span class="event__market-text">' + tx('Заключен<br>за прогнози', 'Locked for<br>predictions') + '</span></button>'
         : '<button class="event__market-btn" type="button" data-switch>' +
             '<img src="' + ASSETS + 'icon-view-more.svg" alt="" width="14" height="14">' +
-            '<span class="event__market-text">' + (correctScore ? 'Изход от мача' : 'Точен Резултат') + '</span></button>';
+            '<span class="event__market-text">' + (correctScore ? tx('Изход от мача', 'Match Result') : tx('Точен Резултат', 'Correct Score')) + '</span></button>';
 
       var trump = this.hasAttribute('trump-card') ? this._trumpHtml() : '';
 
@@ -243,7 +245,7 @@
           '<div class="event__top">' +
             '<div class="event__time">' +
               '<img class="event__time-bgr" src="' + ASSETS + 'time-stamp-bgr.svg" alt="">' +
-              '<span class="event__time-text">' + esc(this._get('date', 'Четвъртък, 22/11 13:00ч.')) + '</span>' +
+              '<span class="event__time-text">' + esc(L.date(this._get('date', 'Четвъртък, 22/11 13:00ч.'))) + '</span>' +
             '</div>' +
             '<div class="event__teams">' +
               crest(this._get('home-crest', 'assets/crests/cska.webp'), home, 'home') +
@@ -304,8 +306,8 @@
       var usedWinner = open && !level && winner && this._get(winner + '-used', '') && !this.hasAttribute('allow-used');
       // a level score: point to "Равенство", or only "Невалиден залог." when that card is
       // already used (no-draw-card; the user's request, 2026-11-16)
-      var message = level ? (this.hasAttribute('no-draw-card') ? 'Невалиден залог.' : 'Използвайте коз <b>“Равенство”.</b>')
-        : usedWinner ? 'Невалиден залог.' : '';
+      var message = level ? (this.hasAttribute('no-draw-card') ? tx('Невалиден залог.', 'Invalid prediction.') : tx('Използвайте коз <b>“Равенство”.</b>', 'Use the <b>“Draw”</b> power card.'))
+        : usedWinner ? tx('Невалиден залог.', 'Invalid prediction.') : '';
       // last: the page's word that the power card on it won't be applied (trump-warning)
       var cardText = open ? this._get('trump-warning', '') : '';
       if (!message && cardText) message = cardText;

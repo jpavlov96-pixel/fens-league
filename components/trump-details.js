@@ -15,6 +15,8 @@
   if (!lobbyTracks.length || !P) return;
   var A = 'assets/lobby-main/';
   var CARDS = 'assets/trump-cards/';
+  var L = window.fensEn || { on: false, team: function (n) { return n; }, date: function (d) { return d; }, t: function (bg) { return bg; } };
+  var tx = L.t; // English on English pages (components/lang.js)
 
   function esc(t) {
     return String(t).replace(/[&<>"]/g, function (c) {
@@ -29,23 +31,23 @@
     '<div class="predict-sheet__backdrop" data-close></div>' +
     '<div class="predict-sheet__panel">' +
       '<span class="predict-sheet__handle" aria-hidden="true"></span>' +
-      '<div class="predict-sheet__sheet trump-sheet__sheet" role="dialog" aria-modal="true" aria-label="Козове">' +
+      '<div class="predict-sheet__sheet trump-sheet__sheet" role="dialog" aria-modal="true" aria-label="' + tx('Козове', 'Power Cards') + '">' +
         // content-top (462:22565): the lobby card's head
         '<div class="card-head trump-sheet__head">' +
           '<div class="card-head__left">' +
-            '<h2 class="card__title">Козове</h2>' +
+            '<h2 class="card__title">' + tx('Козове', 'Power Cards') + '</h2>' +
             '<div class="filter" role="tablist">' +
-              '<button class="filter__item" type="button" role="tab" data-set="0">Налични</button>' +
+              '<button class="filter__item" type="button" role="tab" data-set="0">' + tx('Налични', 'Available') + '</button>' +
               '<img src="' + A + 'filter-divider.svg" alt="" width="5" height="10">' +
-              '<button class="filter__item" type="button" role="tab" data-set="1">Използвани</button>' +
+              '<button class="filter__item" type="button" role="tab" data-set="1">' + tx('Използвани', 'Used') + '</button>' +
             '</div>' +
           '</div>' +
           '<p class="card-head__count trump-sheet__count"></p>' +
         '</div>' +
-        '<div class="trumps trumps--picker trump-sheet__cards" data-size="picker" tabindex="0" aria-label="Козове"></div>' +
+        '<div class="trumps trumps--picker trump-sheet__cards" data-size="picker" tabindex="0" aria-label="' + tx('Козове', 'Power Cards') + '"></div>' +
         '<p class="predict-sheet__picker-rule trump-sheet__rule"></p>' +
         // Frame 132 (458:22341)
-        '<button class="trump-sheet__go" type="button" data-go>Към Прогнозите</button>' +
+        '<button class="trump-sheet__go" type="button" data-go>' + tx('Към Прогнозите', 'To Predictions') + '</button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(root);

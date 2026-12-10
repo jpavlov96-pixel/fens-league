@@ -38,6 +38,8 @@
   // Следващ list and the Team Modal's next match (lobby and Прогнози)
   var A = 'assets/lobby-main/';
   var CARDS = 'assets/trump-cards/';
+  var L = window.fensEn || { on: false, team: function (n) { return n; }, date: function (d) { return d; }, t: function (bg) { return bg; } };
+  var tx = L.t; // English on English pages (components/lang.js)
 
   // The power cards and the rules for them are shared with the saved prediction's slots
   // (components/next-prediction.js)
@@ -57,17 +59,17 @@
     '<div class="predict-sheet__backdrop" data-close></div>' +
     '<div class="predict-sheet__panel">' +
       '<span class="predict-sheet__handle" aria-hidden="true"></span>' +
-      '<div class="predict-sheet__sheet" role="dialog" aria-modal="true" aria-label="Прогноза">' +
+      '<div class="predict-sheet__sheet" role="dialog" aria-modal="true" aria-label="' + tx('Прогноза', 'Prediction') + '">' +
         // Frame 2147208144: the round, "Прогноза за максимум:" and the points
         '<div class="predict-sheet__head">' +
           '<div class="predict-sheet__titles">' +
             '<p class="predict-sheet__round"></p>' +
-            '<p class="predict-sheet__label">Прогноза за максимум:</p>' +
+            '<p class="predict-sheet__label">' + tx('Прогноза за максимум:', 'Prediction for up to:') + '</p>' +
           '</div>' +
           '<div class="predict-sheet__points">' +
-            '<button class="predict-sheet__info" type="button" aria-label="Как се смятат точките" aria-expanded="false" data-info>' +
+            '<button class="predict-sheet__info" type="button" aria-label="' + tx('Как се смятат точките', 'How points are counted') + '" aria-expanded="false" data-info>' +
               '<img src="' + A + 'icon-info-gold.svg" alt="" width="17.0625" height="17.0625"></button>' +
-            '<p class="predict-sheet__points-value"><span class="predict-sheet__points-num">0</span><span class="predict-sheet__points-unit">т.</span></p>' +
+            '<p class="predict-sheet__points-value"><span class="predict-sheet__points-num">0</span><span class="predict-sheet__points-unit">' + tx('т.', 'pts') + '</span></p>' +
           '</div>' +
         '</div>' +
         '<div class="predict-sheet__event"></div>' +
@@ -79,27 +81,27 @@
         '<div class="predict-sheet__trump"></div>' +
         // Frame 76: the last 10 meetings
         '<button class="predict-sheet__h2h" type="button" aria-expanded="false">' +
-          '<span class="predict-sheet__h2h-title">Последни 10 преки двубоя:</span>' +
+          '<span class="predict-sheet__h2h-title">' + tx('Последни 10 преки двубоя:', 'Last 10 head-to-head:') + '</span>' +
           '<span class="predict-sheet__h2h-text"></span>' +
           '<span class="predict-sheet__h2h-chevron"><img src="' + A + 'h2h-chevron.svg" alt="" width="5.25" height="9.33333"></span>' +
         '</button>' +
         // Frame 132
-        '<button class="predict-sheet__save" type="button" data-save>Запази Прогноза</button>' +
+        '<button class="predict-sheet__save" type="button" data-save>' + tx('Запази Прогноза', 'Save Prediction') + '</button>' +
         // "Избери Коз" (Figma 449:20222): the available cards in a carousel, the middle card's
         // rule under it, "Назад" and "Приложи Коз"
         '<div class="predict-sheet__picker" hidden>' +
           '<div class="predict-sheet__picker-head">' +
             '<div class="predict-sheet__titles">' +
-              '<p class="predict-sheet__round">Избери Коз</p>' +
-              '<p class="predict-sheet__label predict-sheet__label--picker">От наличните ти</p>' +
+              '<p class="predict-sheet__round">' + tx('Избери Коз', 'Pick a Card') + '</p>' +
+              '<p class="predict-sheet__label predict-sheet__label--picker">' + tx('От наличните ти', 'From your available ones') + '</p>' +
             '</div>' +
             '<p class="predict-sheet__picker-count"></p>' +
           '</div>' +
-          '<div class="trumps trumps--picker predict-sheet__picker-cards" data-size="picker" tabindex="0" aria-label="Козове"></div>' +
+          '<div class="trumps trumps--picker predict-sheet__picker-cards" data-size="picker" tabindex="0" aria-label="' + tx('Козове', 'Power cards') + '"></div>' +
           '<p class="predict-sheet__picker-rule"></p>' +
           '<button class="predict-sheet__picker-back" type="button" data-picker-close>' +
-            '<img src="' + A + 'icon-arrow-back.svg" alt="" width="10" height="10">Назад</button>' +
-          '<button class="predict-sheet__picker-apply" type="button" data-picker-apply>Приложи Коз</button>' +
+            '<img src="' + A + 'icon-arrow-back.svg" alt="" width="10" height="10">' + tx('Назад', 'Back') + '</button>' +
+          '<button class="predict-sheet__picker-apply" type="button" data-picker-apply>' + tx('Приложи Коз', 'Apply Card') + '</button>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -149,15 +151,15 @@
   var CARD_ROW = { 'clean-sheet': '2', scorer: '×2', 'all-or-nothing': '6', rest: '1' };
   function drawTip() {
     var rows = [
-      ['Познат победител и точен резултат', '4'],
-      ['Познат победител', '3'],
-      ['Познат победител, грешен резултат', '2'],
-      ['Грешен победител', '0']
+      [tx('Познат победител и точен резултат', 'Right winner and exact score'), '4'],
+      [tx('Познат победител', 'Right winner'), '3'],
+      [tx('Познат победител, грешен резултат', 'Right winner, wrong score'), '2'],
+      [tx('Грешен победител', 'Wrong winner'), '0']
     ];
     var t = P.trumpOf(P.effective(current()));
-    if (t && CARD_ROW[t.id]) rows.push(['Коз “' + t.name.replace(/ (\S)/g, function (m, c) { return ' ' + c.toUpperCase(); }) + '”', CARD_ROW[t.id], true]);
+    if (t && CARD_ROW[t.id]) rows.push([tx('Коз', 'Card') + ' “' + t.name.replace(/ (\S)/g, function (m, c) { return ' ' + c.toUpperCase(); }) + '”', CARD_ROW[t.id], true]);
     q('.predict-sheet__tip-box').innerHTML = rows.map(function (r, i) {
-      var num = r[1].charAt(0) === '×' ? r[1] : r[1] + '<small>т</small>';
+      var num = r[1].charAt(0) === '×' ? r[1] : r[1] + '<small>' + tx('т', 'pts') + '</small>';
       return (i ? '<span class="predict-sheet__tip-divider"></span>' : '') +
         '<p class="predict-sheet__tip-row' + (r[2] ? ' is-trump' : '') + '"><span>' + esc(r[0]) + '</span><b>' + num + '</b></p>';
     }).join('');
@@ -208,8 +210,8 @@
     // the card the warning asks for: a level score → Равенство (Figma 449:21195); a used team
     // → Повторен избор (the user's request, 2026-11-16, in the same look)
     var OFFER = {
-      draw: { id: 'even', mark: 'Равенство', title: 'Равенство', text: 'Отключи прогноза за равенство.' },
-      used: { id: 'repeat', mark: 'Повторен<br>избор', title: 'Повторен избор', text: 'Избери отново вече използван отбор.' }
+      draw: { id: 'even', mark: tx('Равенство', 'Draw'), title: tx('Равенство', 'Draw'), text: tx('Отключи прогноза за равенство.', 'Unlock a draw prediction.') },
+      used: { id: 'repeat', mark: tx('Повторен<br>избор', 'Reuse'), title: tx('Повторен избор', 'Reuse'), text: tx('Избери отново вече използван отбор.', 'Pick an already used team again.') }
     };
     var o = OFFER[suggest];
     if (!t && o && P.USED.indexOf(o.id) < 0) {
@@ -222,7 +224,7 @@
         '</span>' +
         '<p class="predict-sheet__trump-title">' + o.title + '</p>' +
         '<p class="predict-sheet__trump-text">' + o.text + '</p>' +
-        '<button class="predict-sheet__trump-btn" type="button" data-trump="' + o.id + '">Използвай</button>';
+        '<button class="predict-sheet__trump-btn" type="button" data-trump="' + o.id + '">' + tx('Използвай', 'Use') + '</button>';
       return;
     }
     if (!t) {
@@ -232,9 +234,9 @@
           '<span class="predict-sheet__trump-back"><img src="' + CARDS + 'b-small.webp" alt=""></span>' +
           '<span class="predict-sheet__trump-front"><img src="' + CARDS + 'b-small.webp" alt=""></span>' +
         '</span>' +
-        '<p class="predict-sheet__trump-title"><span>' + (TRUMPS.length - P.USED.length) + '</span> НАЛИЧНИ КОЗА</p>' +
-        '<p class="predict-sheet__trump-text">Промени играта с един ход. Избери коз за този кръг.</p>' +
-        '<button class="predict-sheet__trump-btn" type="button" data-picker-open>Избери Коз</button>';
+        '<p class="predict-sheet__trump-title"><span>' + (TRUMPS.length - P.USED.length) + '</span> ' + tx('НАЛИЧНИ КОЗА', 'CARDS LEFT') + '</p>' +
+        '<p class="predict-sheet__trump-text">' + tx('Промени играта с един ход. Избери коз за този кръг.', 'One move changes the game. Pick a card.') + '</p>' +
+        '<button class="predict-sheet__trump-btn" type="button" data-picker-open>' + tx('Избери Коз', 'Pick a Card') + '</button>';
       return;
     }
     box.className = 'predict-sheet__trump predict-sheet__trump--picked';
@@ -250,7 +252,7 @@
       '<span class="predict-sheet__trump-divider" aria-hidden="true"></span>' +
       // an X in place of Figma's bin (the user's request, 2026-11-16): the "Премахни" label's
       // X (icon-close.svg) in the bin's grey
-      '<button class="predict-sheet__trump-bin" type="button" data-trump-remove aria-label="Махни коза">' +
+      '<button class="predict-sheet__trump-bin" type="button" data-trump-remove aria-label="' + tx('Махни коза', 'Remove the card') + '">' +
         '<img src="' + A + 'icon-close-grey.svg" alt="" width="12" height="12"></button>';
   }
 
@@ -442,7 +444,7 @@
     match = m;
     trump = '';
     suggest = '';
-    q('.predict-sheet__round').textContent = m.round;
+    q('.predict-sheet__round').textContent = tx(m.round, String(m.round).replace('Кръг', 'Round'));
     var box = q('.predict-sheet__event');
     box.innerHTML = '';
     event = document.createElement('event-container');
@@ -471,7 +473,7 @@
       if (!trump) drawTrump();
     });
     q('.predict-sheet__h2h-text').textContent =
-      m.home.replace(/\n/g, ' ') + ': 5 победи · ' + m.away.replace(/\n/g, ' ') + ': 5 победи';
+      L.team(m.home).replace(/\n/g, ' ') + tx(': 5 победи · ', ': 5 wins · ') + L.team(m.away).replace(/\n/g, ' ') + tx(': 5 победи', ': 5 wins');
     setH2h(false);
     setPicker(false);
     setTip(false);
@@ -511,7 +513,7 @@
       var name = logo.querySelector('.team-logo__name');
       var used = logo.classList.contains('team-logo--disabled') && logo.querySelector('.team-logo__used');
       return {
-        name: name.innerHTML.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim(),
+        name: name.getAttribute('data-name') || name.innerHTML.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim(),
         // the match-card's 180px copy → the 360px one for the 114 × 68 slot
         crest: logo.querySelector('img').getAttribute('src').replace('-small.webp', '.webp'),
         used: used ? used.textContent.trim() : ''
@@ -521,7 +523,7 @@
     var h = side(logos[0]), a = side(logos[1]);
     return {
       round: list.getAttribute('data-predict-list'),
-      date: card.querySelector('.time-stamp span').textContent.trim(),
+      date: card.querySelector('.time-stamp span').getAttribute('data-date') || card.querySelector('.time-stamp span').textContent.trim(),
       home: h.name, away: a.name, homeCrest: h.crest, awayCrest: a.crest,
       homeUsed: h.used, awayUsed: a.used
     };

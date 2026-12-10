@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="bg">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Фенска Лига</title>
+  <title>Fens League</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,500;1,700;1,800&display=swap" rel="stylesheet">
@@ -13,6 +13,8 @@
   <link rel="preload" href="assets/lobby-main/event-empty-bgr.png" as="image">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="components/event-container.css">
+  <!-- English text for the shared components (the lobby is in English since 2026-12-10) -->
+  <script src="components/lang.js"></script>
   <script src="components/event-container.js"></script>
   <script src="components/next-prediction.js"></script>
   <!-- Hides the header section until the ball's bounce intro starts (see the end of the page) -->
@@ -62,17 +64,17 @@
       <div class="sport-header">
         <div class="sport-header__content">
           <div class="sport-header__heading">
-            <h1 class="sport-header__title">Фенска Лига</h1>
-            <p class="sport-header__subtitle">Един мач. Една прогноза. Всеки кръг.</p>
+            <h1 class="sport-header__title">Fens League</h1>
+            <p class="sport-header__subtitle">One match. One prediction. Every round.</p>
           </div>
           <div class="sport-header__info">
             <span class="league-label">
               <img src="assets/lobby-main/flag-bulgaria.svg" alt="" width="14" height="14">
-              Първа Лига
+              First League
             </span>
             <button class="how-to-play" type="button">
               <span class="how-to-play__ring" aria-hidden="true"></span>
-              Как се играе?
+              How to play?
             </button>
           </div>
         </div>
@@ -92,11 +94,11 @@
         <!-- tab-list -->
         <div class="tab-list" role="tablist">
           <button class="tab-item is-active" type="button" role="tab" aria-selected="true">
-            <span class="tab-item__content">Следващ <img class="tab-item__dot" src="assets/lobby-main/dot-active.svg" alt=""> Кръг 7</span>
+            <span class="tab-item__content">Next <img class="tab-item__dot" src="assets/lobby-main/dot-active.svg" alt=""> Round 7</span>
             <span class="tab-item__highlighter"></span>
           </button>
           <button class="tab-item" type="button" role="tab" aria-selected="false">
-            <span class="tab-item__content">Текущ <img class="tab-item__dot" src="assets/lobby-main/dot-inactive.svg" alt=""> Кръг 6</span>
+            <span class="tab-item__content">Current <img class="tab-item__dot" src="assets/lobby-main/dot-inactive.svg" alt=""> Round 6</span>
             <span class="tab-item__highlighter"></span>
           </button>
         </div>
@@ -119,15 +121,15 @@
               <span class="trump-label__card trump-label__card--2"><img src="assets/trump-cards/a-small.webp" alt=""></span>
               <span class="trump-label__card trump-label__card--3"><img src="assets/trump-cards/a-small.webp" alt=""></span>
             </span>
-            <p class="trump-label__text"><span>Активен коз:</span> <strong>“Чиста Мрежа”</strong></p>
+            <p class="trump-label__text"><span>Active card:</span> <strong>“Clean Sheet”</strong></p>
             <!-- remove-btn as "Инфо" (273:8195): no "Премахни" here, the trump card can only be
                  removed in the next round (Следващ). Figma's note: it will open the card with its
                  condition (not built yet). In Следващ the label would end with
                  <button class="trump-label__remove" type="button">Премахни <span class="trump-label__close"><img src="assets/lobby-main/icon-close.svg" alt=""></span></button> -->
-            <button class="trump-label__remove trump-label__info" type="button">Инфо <img src="assets/lobby-main/icon-info.svg" alt="" width="12" height="12"></button>
+            <button class="trump-label__remove trump-label__info" type="button">Info <img src="assets/lobby-main/icon-info.svg" alt="" width="12" height="12"></button>
           </div>
-          <event-container variant="correct-score" state="locked" date="Понеделник 19/11 20:30ч."
-            home="Локомотив&#10;София" away="Ботев&#10;Пловдив"
+          <event-container variant="correct-score" state="locked" date="Monday 19/11 20:30"
+            home="Lokomotiv&#10;Sofia" away="Botev&#10;Plovdiv"
             home-crest="assets/crests/lokomotiv-sofia.webp" away-crest="assets/crests/botev-plovdiv.webp"></event-container>
         </div>
 
@@ -136,13 +138,13 @@
           <div class="info-bottom__left">
             <span class="info-bottom__icon"><img src="assets/lobby-main/icon-timer.svg" alt=""></span>
             <div class="info-bottom__text">
-              <p class="info-bottom__title">Прогнози до 19 Ноември, 18:00ч.</p>
-              <p class="info-bottom__note">Заключва се при старт на кръга</p>
+              <p class="info-bottom__title">Predictions until 19 November, 18:00</p>
+              <p class="info-bottom__note">Locks when the round starts</p>
             </div>
           </div>
           <button class="edit-btn" type="button">
             <span class="edit-btn__icon"><img src="assets/lobby-main/icon-edit.svg" alt=""></span>
-            Промени
+            Edit
           </button>
         </div>
 
@@ -151,8 +153,8 @@
           <div class="info-bottom__left">
             <span class="info-bottom__icon info-bottom__icon--locked"><span class="info-bottom__lock"><img src="assets/lobby-main/icon-lock.svg" alt=""></span></span>
             <div class="info-bottom__text">
-              <p class="info-bottom__locked-title">Заключен за прогнози.</p>
-              <p class="info-bottom__note">Кръгът приключва на 29/11, 24:00ч.</p>
+              <p class="info-bottom__locked-title">Locked for predictions.</p>
+              <p class="info-bottom__note">The round ends on 29/11, 24:00</p>
             </div>
           </div>
         </div>
@@ -166,18 +168,18 @@
       <div class="card leaderboard">
         <div class="leaderboard__top">
           <div class="leaderboard__left">
-            <h2 class="card__title">Точки и награди за:</h2>
+            <h2 class="card__title">Points and prizes for:</h2>
             <div class="filter" role="tablist">
-              <button class="filter__item is-active" type="button" role="tab" aria-selected="true">Сезон</button>
+              <button class="filter__item is-active" type="button" role="tab" aria-selected="true">Season</button>
               <img src="assets/lobby-main/filter-divider.svg" alt="" width="5" height="10">
-              <button class="filter__item" type="button" role="tab" aria-selected="false">Полусезон</button>
+              <button class="filter__item" type="button" role="tab" aria-selected="false">Half-season</button>
               <!-- "Месец" removed at the user's request (Figma still has it) -->
             </div>
           </div>
           <div class="leaderboard__right">
             <!-- data-counts: the number for Сезон, then for Полусезон -->
-            <p class="leaderboard__points"><span class="count" data-counts="29 14">29</span><span class="leaderboard__unit">т.</span></p>
-            <p class="leaderboard__rank"><span class="is-gold">#<span class="count" data-counts="53 132">53</span></span> <span class="is-muted">от <span class="count" data-counts="10083 13083">10 083</span></span></p>
+            <p class="leaderboard__points"><span class="count" data-counts="29 14">29</span><span class="leaderboard__unit">pts</span></p>
+            <p class="leaderboard__rank"><span class="is-gold">#<span class="count" data-counts="53 132">53</span></span> <span class="is-muted">of <span class="count" data-counts="10083 13083">10,083</span></span></p>
           </div>
         </div>
 
@@ -185,50 +187,50 @@
           <div class="awards-podium">
             <!-- One set per filter: "awards - 1" (291:8508) for Сезон, "awards - 2" (291:8552) for Полусезон -->
             <div class="awards" data-awards="0">
-              <span class="awards__place awards__place--2"><img src="assets/lobby-main/awards-season-2nd.png" alt="Награда за 2-ро място"></span>
-              <span class="awards__place awards__place--1"><img src="assets/lobby-main/awards-season-1st.png" alt="Награда за 1-во място"></span>
-              <span class="awards__place awards__place--3"><img src="assets/lobby-main/awards-season-3rd.png" alt="Награда за 3-то място"></span>
+              <span class="awards__place awards__place--2"><img src="assets/lobby-main/awards-season-2nd.png" alt="2nd place prize"></span>
+              <span class="awards__place awards__place--1"><img src="assets/lobby-main/awards-season-1st.png" alt="1st place prize"></span>
+              <span class="awards__place awards__place--3"><img src="assets/lobby-main/awards-season-3rd.png" alt="3rd place prize"></span>
             </div>
             <div class="awards" data-awards="1" hidden>
-              <span class="awards__place awards__place--2"><img src="assets/lobby-main/awards-halfseason-2nd.png" alt="Награда за 2-ро място"></span>
-              <span class="awards__place awards__place--1"><img src="assets/lobby-main/awards-halfseason-1st.png" alt="Награда за 1-во място"></span>
-              <span class="awards__place awards__place--3"><img src="assets/lobby-main/awards-halfseason-3rd.png" alt="Награда за 3-то място"></span>
+              <span class="awards__place awards__place--2"><img src="assets/lobby-main/awards-halfseason-2nd.png" alt="2nd place prize"></span>
+              <span class="awards__place awards__place--1"><img src="assets/lobby-main/awards-halfseason-1st.png" alt="1st place prize"></span>
+              <span class="awards__place awards__place--3"><img src="assets/lobby-main/awards-halfseason-3rd.png" alt="3rd place prize"></span>
             </div>
             <img class="podium" src="assets/lobby-main/podium.png" alt="">
           </div>
 
           <!-- Figma: prize-table (273:8598) -->
           <div class="prize-table">
-            <div class="prize-table__head"><span>Позиция:</span><span>Награда:</span></div>
+            <div class="prize-table__head"><span>Position:</span><span>Prize:</span></div>
             <!-- One set per filter (data-prizes = the filter's index): Сезон, then Полусезон -->
             <div class="prize-table__rows" data-prizes="0">
-              <div class="prize-table__row"><span>4-10</span><span>€1000 фрийбет</span></div>
-              <div class="prize-table__row"><span>11-30</span><span>€200 фрийбет</span></div>
-              <div class="prize-table__row"><span>31-50</span><span>€100 фрийбет</span></div>
-              <div class="prize-table__row"><span>51-100</span><span>€50 фрийбет</span></div>
+              <div class="prize-table__row"><span>4-10</span><span>€1000 free bet</span></div>
+              <div class="prize-table__row"><span>11-30</span><span>€200 free bet</span></div>
+              <div class="prize-table__row"><span>31-50</span><span>€100 free bet</span></div>
+              <div class="prize-table__row"><span>51-100</span><span>€50 free bet</span></div>
             </div>
             <div class="prize-table__rows" data-prizes="1" hidden>
-              <div class="prize-table__row"><span>4-10</span><span>€100 фрийбет</span></div>
-              <div class="prize-table__row"><span>11-30</span><span>€20 фрийбет</span></div>
-              <div class="prize-table__row"><span>31-50</span><span>€10 фрийбет</span></div>
+              <div class="prize-table__row"><span>4-10</span><span>€100 free bet</span></div>
+              <div class="prize-table__row"><span>11-30</span><span>€20 free bet</span></div>
+              <div class="prize-table__row"><span>31-50</span><span>€10 free bet</span></div>
             </div>
           </div>
 
-          <a class="primary-btn" href="rankings.html" data-via-tab>Към Класации</a>
+          <a class="primary-btn" href="rankings.html" data-via-tab>To Rankings</a>
         </div>
       </div>
 
       <!-- Figma: season-schedule / overview-container (277:10912) -->
       <div class="card season">
         <div class="season__top">
-          <h2 class="card__title">Ход на сезона</h2>
-          <a class="season__link" href="predictions.html" data-open-tab="history">Виж Историята <span class="season__chevron"><img src="assets/lobby-main/chevron-right.svg" alt=""></span></a>
+          <h2 class="card__title">Season progress</h2>
+          <a class="season__link" href="predictions.html" data-open-tab="history">See History <span class="season__chevron"><img src="assets/lobby-main/chevron-right.svg" alt=""></span></a>
         </div>
 
         <div class="season__bottom">
           <!-- season-panel: first half -->
           <div class="season-panel">
-            <p class="season-panel__head">Първи полусезон <img src="assets/lobby-main/ellipse-divider.svg" alt="" width="4" height="4"> Кръгoве 1 - 13</p>
+            <p class="season-panel__head">First half-season <img src="assets/lobby-main/ellipse-divider.svg" alt="" width="4" height="4"> Rounds 1 - 13</p>
             <div class="rounds">
               <div class="rounds__row">
                 <span class="round is-win">1<span class="round__badge round__badge--plus"><img src="assets/lobby-main/icon-plus.svg" alt=""></span></span>
@@ -252,7 +254,7 @@
 
           <!-- season-panel: second half (the legend, Figma 276:9763, follows it) -->
           <div class="season-panel">
-            <p class="season-panel__head">Втори Полусезон <img src="assets/lobby-main/ellipse-divider.svg" alt="" width="4" height="4"> Кръгoве 14 - 26</p>
+            <p class="season-panel__head">Second half-season <img src="assets/lobby-main/ellipse-divider.svg" alt="" width="4" height="4"> Rounds 14 - 26</p>
             <div class="rounds">
               <div class="rounds__row">
                 <span class="round is-later">14</span>
@@ -277,7 +279,7 @@
           <!-- Figma: legend (276:9763), Closed (276:10133) / Open (276:9764): the header opens it -->
           <div class="legend">
             <button class="legend__head" type="button" aria-expanded="false" aria-controls="season-legend">
-              <span>Легенда:</span>
+              <span>Legend:</span>
               <span class="legend__chevron" aria-hidden="true">
                 <img class="legend__chevron-down" src="assets/lobby-main/chevron-down.svg" alt="">
                 <img class="legend__chevron-up" src="assets/lobby-main/legend-chevron-up.svg" alt="">
@@ -286,13 +288,13 @@
             <div class="legend__body" id="season-legend">
               <div class="legend__clip">
               <div class="legend__content">
-                <p class="legend__item"><span class="legend__swatch legend__swatch--win"></span><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Познат изход.</p>
-                <p class="legend__item"><span class="legend__swatch legend__swatch--current"></span><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Текущ кръг.</p>
-                <p class="legend__item"><span class="legend__swatch legend__swatch--loss"></span><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Грешен изход.</p>
-                <p class="legend__item"><span class="legend__swatch legend__swatch--missed"><img src="assets/lobby-main/legend-missed.svg" alt=""></span><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Пропуснат кръг.</p>
-                <p class="legend__item"><span class="legend__swatch legend__swatch--win legend__swatch--icon"><img class="legend__plus" src="assets/lobby-main/icon-plus.svg" alt=""></span><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Познат резултат.</p>
-                <p class="legend__item"><img class="legend__swatch" src="assets/lobby-main/legend-postponed.svg" alt=""><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Отложен кръг.</p>
-                <p class="legend__item legend__item--wide"><span class="legend__swatch legend__swatch--win legend__swatch--icon"><img class="legend__minus" src="assets/lobby-main/icon-minus.svg" alt=""></span><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Познат изход, грешен резултат.</p>
+                <p class="legend__item"><span class="legend__swatch legend__swatch--win"></span><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Right outcome.</p>
+                <p class="legend__item"><span class="legend__swatch legend__swatch--current"></span><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Current round.</p>
+                <p class="legend__item"><span class="legend__swatch legend__swatch--loss"></span><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Wrong outcome.</p>
+                <p class="legend__item"><span class="legend__swatch legend__swatch--missed"><img src="assets/lobby-main/legend-missed.svg" alt=""></span><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Missed round.</p>
+                <p class="legend__item"><span class="legend__swatch legend__swatch--win legend__swatch--icon"><img class="legend__plus" src="assets/lobby-main/icon-plus.svg" alt=""></span><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Exact score.</p>
+                <p class="legend__item"><img class="legend__swatch" src="assets/lobby-main/legend-postponed.svg" alt=""><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Postponed round.</p>
+                <p class="legend__item legend__item--wide"><span class="legend__swatch legend__swatch--win legend__swatch--icon"><img class="legend__minus" src="assets/lobby-main/icon-minus.svg" alt=""></span><img class="legend__dash" src="assets/lobby-main/legend-dash.svg" alt="" width="4" height="1">Right outcome, wrong score.</p>
               </div>
               </div>
             </div>
@@ -305,35 +307,35 @@
       <div class="card teams-card">
         <div class="card-head">
           <div class="card-head__left">
-            <h2 class="card__title">Отбори</h2>
+            <h2 class="card__title">Teams</h2>
             <div class="filter" role="tablist">
-              <button class="filter__item is-active" type="button" role="tab" aria-selected="true">Налични</button>
+              <button class="filter__item is-active" type="button" role="tab" aria-selected="true">Available</button>
               <img src="assets/lobby-main/filter-divider.svg" alt="" width="5" height="10">
-              <button class="filter__item" type="button" role="tab" aria-selected="false">Използвани</button>
+              <button class="filter__item" type="button" role="tab" aria-selected="false">Used</button>
             </div>
           </div>
           <p class="card-head__count"><span class="count" data-counts="8 4">8</span></p>
         </div>
         <div class="card-body">
           <div class="teams" data-state="0" data-team-list="0">
-            <div class="team-card"><img src="assets/crests/arda-small.webp" alt=""><span>Арда<br>Кърджали</span></div>
-            <div class="team-card"><img src="assets/crests/ludogorets-small.webp" alt=""><span>Лудогорец<br>Разград</span></div>
-            <div class="team-card"><img src="assets/crests/botev-plovdiv-small.webp" alt=""><span>Ботев<br>Пловдив</span></div>
-            <div class="team-card"><img src="assets/crests/lokomotiv-sofia-small.webp" alt=""><span>Локомотив<br>София</span></div>
-            <div class="team-card"><img src="assets/crests/cska-small.webp" alt=""><span>ЦСКА</span></div>
-            <div class="team-card"><img src="assets/crests/cska-1948-small.webp" alt=""><span>ЦСКА<br>1948</span></div>
-            <div class="team-card"><img src="assets/crests/lokomotiv-plovdiv-small.webp" alt=""><span>Локомотив<br>Пловдив</span></div>
-            <div class="team-card"><img src="assets/crests/slavia-small.webp" alt=""><span>Славия</span></div>
+            <div class="team-card"><img src="assets/crests/arda-small.webp" alt=""><span>Arda<br>Kardzhali</span></div>
+            <div class="team-card"><img src="assets/crests/ludogorets-small.webp" alt=""><span>Ludogorets<br>Razgrad</span></div>
+            <div class="team-card"><img src="assets/crests/botev-plovdiv-small.webp" alt=""><span>Botev<br>Plovdiv</span></div>
+            <div class="team-card"><img src="assets/crests/lokomotiv-sofia-small.webp" alt=""><span>Lokomotiv<br>Sofia</span></div>
+            <div class="team-card"><img src="assets/crests/cska-small.webp" alt=""><span>CSKA</span></div>
+            <div class="team-card"><img src="assets/crests/cska-1948-small.webp" alt=""><span>CSKA<br>1948</span></div>
+            <div class="team-card"><img src="assets/crests/lokomotiv-plovdiv-small.webp" alt=""><span>Lokomotiv<br>Plovdiv</span></div>
+            <div class="team-card"><img src="assets/crests/slavia-small.webp" alt=""><span>Slavia</span></div>
           </div>
           <div class="teams" data-state="1" data-team-list="1" hidden>
-            <div class="team-card is-used"><img src="assets/crests/arda-small.webp" alt=""><span>Арда<br>Кърджали</span><i>K1</i></div>
-            <div class="team-card is-used"><img src="assets/crests/ludogorets-small.webp" alt=""><span>Лудогорец<br>Разград</span><i>K2</i></div>
-            <div class="team-card is-used"><img src="assets/crests/botev-plovdiv-small.webp" alt=""><span>Ботев<br>Пловдив</span><i>K3</i></div>
-            <div class="team-card is-used"><img src="assets/crests/cska-small.webp" alt=""><span>ЦСКА</span><i>K4</i></div>
+            <div class="team-card is-used"><img src="assets/crests/arda-small.webp" alt=""><span>Arda<br>Kardzhali</span><i>R1</i></div>
+            <div class="team-card is-used"><img src="assets/crests/ludogorets-small.webp" alt=""><span>Ludogorets<br>Razgrad</span><i>R2</i></div>
+            <div class="team-card is-used"><img src="assets/crests/botev-plovdiv-small.webp" alt=""><span>Botev<br>Plovdiv</span><i>R3</i></div>
+            <div class="team-card is-used"><img src="assets/crests/cska-small.webp" alt=""><span>CSKA</span><i>R4</i></div>
           </div>
           <div class="info-label">
             <img src="assets/lobby-main/icon-refresh-gold.svg" alt="" width="16" height="16">
-            <p>Всичките отбори се подновяват след<br>края на Кръг 13 <span class="info-label__dot">•</span> 22 Януари, 2026г.</p>
+            <p>All teams refresh after<br>the end of Round 13 <span class="info-label__dot">•</span> 22 January, 2026</p>
           </div>
         </div>
       </div>
@@ -343,11 +345,11 @@
       <div class="card trumps-card">
         <div class="card-head">
           <div class="card-head__left">
-            <h2 class="card__title">Козове</h2>
+            <h2 class="card__title">Power Cards</h2>
             <div class="filter" role="tablist">
-              <button class="filter__item is-active" type="button" role="tab" aria-selected="true">Налични</button>
+              <button class="filter__item is-active" type="button" role="tab" aria-selected="true">Available</button>
               <img src="assets/lobby-main/filter-divider.svg" alt="" width="5" height="10">
-              <button class="filter__item" type="button" role="tab" aria-selected="false">Използвани</button>
+              <button class="filter__item" type="button" role="tab" aria-selected="false">Used</button>
             </div>
           </div>
           <p class="card-head__count"><span class="count" data-counts="4 2">4</span></p>
@@ -357,16 +359,16 @@
                carousel (components/trump-carousel.js). The middle card is 193 × 290, the others
                175 × 263. Since 2026-11-16 only the four available cards (Голмайстор and Всичко или
                нищо are used, see Използвани below); it opens on Почивка, the 3rd of 4 dots -->
-          <div class="trumps" tabindex="0" aria-label="Козове" data-start="2" data-trump-list="0">
+          <div class="trumps" tabindex="0" aria-label="Power cards" data-start="2" data-trump-list="0">
             <div class="trump">
               <img class="trump__bgr" src="assets/trump-cards/even.webp" alt="" loading="lazy" draggable="false">
               <div class="trump__info">X</div>
               <div class="trump__content">
                 <div class="trump__text">
-                  <p class="trump__name">РАВЕНСТВО</p>
-                  <p class="trump__desc">Отключи прогноза за<br>равен краен резултат.</p>
+                  <p class="trump__name">DRAW</p>
+                  <p class="trump__desc">Unlock a prediction<br>for a drawn result.</p>
                 </div>
-                <a class="trump__link" href="#trump-draw" draggable="false">Детайли <img src="assets/lobby-main/icon-arrow-gold.svg" alt="" width="10" height="10"></a>
+                <a class="trump__link" href="#trump-draw" draggable="false">Details <img src="assets/lobby-main/icon-arrow-gold.svg" alt="" width="10" height="10"></a>
               </div>
             </div>
             <div class="trump">
@@ -374,10 +376,10 @@
               <div class="trump__info"><img src="assets/lobby-main/icon-card-swap.svg" alt="" width="14" height="14"></div>
               <div class="trump__content">
                 <div class="trump__text">
-                  <p class="trump__name">ПОВТОРЕН<br>ИЗБОР</p>
-                  <p class="trump__desc">Избери вече използван<br>отбор отново.</p>
+                  <p class="trump__name">REUSE</p>
+                  <p class="trump__desc">Pick an already used<br>team again.</p>
                 </div>
-                <a class="trump__link" href="#trump-repeat" draggable="false">Детайли <img src="assets/lobby-main/icon-arrow-gold.svg" alt="" width="10" height="10"></a>
+                <a class="trump__link" href="#trump-repeat" draggable="false">Details <img src="assets/lobby-main/icon-arrow-gold.svg" alt="" width="10" height="10"></a>
               </div>
             </div>
             <div class="trump">
@@ -385,10 +387,10 @@
               <div class="trump__info">+1</div>
               <div class="trump__content">
                 <div class="trump__text">
-                  <p class="trump__name">ПОЧИВКА</p>
-                  <p class="trump__desc">Пропусни кръг, запази<br>серията, получи точка.</p>
+                  <p class="trump__name">SKIP<br>ROUND</p>
+                  <p class="trump__desc">Skip a round, keep your<br>streak, get a point.</p>
                 </div>
-                <a class="trump__link" href="#trump-rest" draggable="false">Детайли <img src="assets/lobby-main/icon-arrow-gold.svg" alt="" width="10" height="10"></a>
+                <a class="trump__link" href="#trump-rest" draggable="false">Details <img src="assets/lobby-main/icon-arrow-gold.svg" alt="" width="10" height="10"></a>
               </div>
             </div>
             <div class="trump">
@@ -396,10 +398,10 @@
               <div class="trump__info">+2</div>
               <div class="trump__content">
                 <div class="trump__text">
-                  <p class="trump__name">ЧИСТА<br>МРЕЖА</p>
-                  <p class="trump__desc">Победа без допуснат гол -<br>две допълнителни точки.</p>
+                  <p class="trump__name">CLEAN<br>SHEET</p>
+                  <p class="trump__desc">A win without conceding:<br>two extra points.</p>
                 </div>
-                <a class="trump__link" href="#trump-clean-sheet" draggable="false">Детайли <img src="assets/lobby-main/icon-arrow-gold.svg" alt="" width="10" height="10"></a>
+                <a class="trump__link" href="#trump-clean-sheet" draggable="false">Details <img src="assets/lobby-main/icon-arrow-gold.svg" alt="" width="10" height="10"></a>
               </div>
             </div>
           </div>
@@ -412,16 +414,16 @@
                as components/next-prediction.js (USED).
                Figma's side cards carry placeholder texts ("+1", Голмайстор's line): the cards'
                own texts are used -->
-          <div class="trumps trumps--used" tabindex="0" aria-label="Използвани козове" data-start="0" data-trump-list="1" hidden>
+          <div class="trumps trumps--used" tabindex="0" aria-label="Used power cards" data-start="0" data-trump-list="1" hidden>
             <div class="trump">
               <img class="trump__bgr" src="assets/trump-cards/scorer.webp" alt="" loading="lazy" draggable="false">
               <div class="trump__info">x2</div>
               <div class="trump__content">
                 <div class="trump__text">
-                  <p class="trump__name">ГОЛМАЙСТОР</p>
-                  <p class="trump__desc">Ако избран играч<br>отбележи - двойни точки.</p>
+                  <p class="trump__name">GOALSCORER</p>
+                  <p class="trump__desc">If your chosen player<br>scores: double points.</p>
                 </div>
-                <a class="trump__link" href="#trump-scorer" draggable="false">Детайли <img src="assets/lobby-main/icon-arrow-grey.svg" alt="" width="10" height="10"></a>
+                <a class="trump__link" href="#trump-scorer" draggable="false">Details <img src="assets/lobby-main/icon-arrow-grey.svg" alt="" width="10" height="10"></a>
               </div>
             </div>
             <div class="trump">
@@ -429,10 +431,10 @@
               <div class="trump__info trump__info--small">6/0</div>
               <div class="trump__content">
                 <div class="trump__text">
-                  <p class="trump__name">ВСИЧКО<br>ИЛИ НИЩО</p>
-                  <p class="trump__desc">Точен резултат: печелиш<br>шест точки или нула.</p>
+                  <p class="trump__name">ALL<br>OR NOTHING</p>
+                  <p class="trump__desc">Exact score: you win<br>six points or zero.</p>
                 </div>
-                <a class="trump__link" href="#trump-all-or-nothing" draggable="false">Детайли <img src="assets/lobby-main/icon-arrow-grey.svg" alt="" width="10" height="10"></a>
+                <a class="trump__link" href="#trump-all-or-nothing" draggable="false">Details <img src="assets/lobby-main/icon-arrow-grey.svg" alt="" width="10" height="10"></a>
               </div>
             </div>
           </div>
@@ -441,7 +443,7 @@
           </div>
           <div class="info-label">
             <img src="assets/lobby-main/icon-refresh-gold.svg" alt="" width="16" height="16">
-            <p>Всичките козове се подновяват след<br>края на Кръг 13 <span class="info-label__dot">•</span> 22 Януари, 2026г.</p>
+            <p>All power cards refresh after<br>the end of Round 13 <span class="info-label__dot">•</span> 22 January, 2026</p>
           </div>
         </div>
       </div>
@@ -450,11 +452,11 @@
       <div class="card missions-card">
         <div class="card-head">
           <div class="card-head__left">
-            <h2 class="card__title">Подвизи</h2>
+            <h2 class="card__title">Achievements</h2>
             <div class="filter" role="tablist">
-              <button class="filter__item is-active" type="button" role="tab" aria-selected="true">В Процес</button>
+              <button class="filter__item is-active" type="button" role="tab" aria-selected="true">In Progress</button>
               <img src="assets/lobby-main/filter-divider.svg" alt="" width="5" height="10">
-              <button class="filter__item" type="button" role="tab" aria-selected="false">Изпълнени</button>
+              <button class="filter__item" type="button" role="tab" aria-selected="false">Completed</button>
             </div>
           </div>
           <p class="card-head__count">2</p>
@@ -465,44 +467,44 @@
               <img class="mission__bgr" src="assets/achievements/precise-analyst.webp" alt="" loading="lazy">
               <div class="mission__top">
                 <div class="mission__heading">
-                  <p class="mission__name">Експертен Анализатор</p>
+                  <p class="mission__name">Precision Analyst</p>
                   <p class="mission__info">
                     <span class="mission__steps">3<img src="assets/lobby-main/slash.svg" alt="" width="4" height="8"><b>5</b><img src="assets/lobby-main/slash.svg" alt="" width="4" height="8">10</span>
-                    <span class="mission__what">познати точни резултата</span>
+                    <span class="mission__what">exact scores predicted</span>
                   </p>
                 </div>
                 <div class="mission__progress">
                   <span class="mission__bar"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i></i></span>
-                  <span class="mission__count">4 от 5</span>
+                  <span class="mission__count">4 of 5</span>
                 </div>
               </div>
-              <p class="mission__award"><span>Награда:</span><span>€5 фрийбет</span></p>
+              <p class="mission__award"><span>Reward:</span><span>€5 free bet</span></p>
             </div>
             <div class="mission mission--flawless">
               <img class="mission__card-bgr" src="assets/lobby-main/mission-card-bgr.png" alt="" loading="lazy">
               <img class="mission__bgr" src="assets/achievements/flawless.webp" alt="" loading="lazy">
               <div class="mission__top">
                 <div class="mission__heading">
-                  <p class="mission__name">Безпогрешен</p>
+                  <p class="mission__name">Unbeaten</p>
                   <p class="mission__info">
                     <span class="mission__steps"><b>3</b><img src="assets/lobby-main/slash.svg" alt="" width="4" height="8">5<img src="assets/lobby-main/slash.svg" alt="" width="4" height="8">10</span>
-                    <span class="mission__what">поредни познати изхода</span>
+                    <span class="mission__what">correct outcomes in a row</span>
                   </p>
                 </div>
                 <div class="mission__progress">
                   <span class="mission__bar"><i class="is-done"></i><i></i><i></i></span>
-                  <span class="mission__count">1 от 3</span>
+                  <span class="mission__count">1 of 3</span>
                 </div>
               </div>
-              <p class="mission__award"><span>Награда:</span><span>€5 фрийбет</span></p>
+              <p class="mission__award"><span>Reward:</span><span>€5 free bet</span></p>
             </div>
           </div>
           <div class="info-label info-label--blue">
             <!-- Info (Figma 378:14468) -->
             <img src="assets/lobby-main/icon-info-blue.svg" alt="" width="16" height="16">
-            <p>Подвизите са изпълними веднъж за сезон и<br>прогресът им не се нулира на полусезона.</p>
+            <p>Achievements can be completed once a season<br>and their progress isn’t reset at half-season.</p>
           </div>
-          <a class="primary-btn" href="#missions">Виж Всички</a>
+          <a class="primary-btn" href="#missions">See All</a>
         </div>
       </div>
     </section>
@@ -511,28 +513,28 @@
          background blur, see styles.css); the active pill slides to the tapped tab -->
     <!-- the icons are Figma's exports (assets/lobby-main/nav-*.svg) written into the page, so
          they are drawn with the bar's first frame instead of arriving after it -->
-    <nav class="tab-nav" aria-label="Главно меню">
+    <nav class="tab-nav" aria-label="Main menu">
       <span class="tab-nav__active" aria-hidden="true"></span>
       <a class="tab-nav__item tab-nav__item--1 is-active" href="lobby.html" aria-current="page">
         <svg class="tab-nav__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M17.5 9.375V16.875C17.5 17.0408 17.4342 17.1997 17.3169 17.3169C17.1997 17.4342 17.0408 17.5 16.875 17.5H12.5C12.3342 17.5 12.1753 17.4342 12.0581 17.3169C11.9408 17.1997 11.875 17.0408 11.875 16.875V12.8125C11.875 12.7296 11.8421 12.6501 11.7835 12.5915C11.7249 12.5329 11.6454 12.5 11.5625 12.5H8.4375C8.35462 12.5 8.27513 12.5329 8.21653 12.5915C8.15792 12.6501 8.125 12.7296 8.125 12.8125V16.875C8.125 17.0408 8.05915 17.1997 7.94194 17.3169C7.82473 17.4342 7.66576 17.5 7.5 17.5H3.125C2.95924 17.5 2.80027 17.4342 2.68306 17.3169C2.56585 17.1997 2.5 17.0408 2.5 16.875V9.375C2.50015 9.04354 2.63195 8.72571 2.86641 8.49141L9.11641 2.24141C9.3508 2.00716 9.66862 1.87558 10 1.87558C10.3314 1.87558 10.6492 2.00716 10.8836 2.24141L17.1336 8.49141C17.368 8.72571 17.4998 9.04354 17.5 9.375Z" fill="white"/></g></svg>
-        <span class="tab-nav__label">Начало</span>
+        <span class="tab-nav__label">Home</span>
       </a>
       <a class="tab-nav__item tab-nav__item--2" href="predictions.html">
         <svg class="tab-nav__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M18.125 9.375H17.4734C17.3235 7.60894 16.5538 5.95282 15.3005 4.69953C14.0472 3.44624 12.3911 2.67654 10.625 2.52656V1.875C10.625 1.70924 10.5592 1.55027 10.4419 1.43306C10.3247 1.31585 10.1658 1.25 10 1.25C9.83424 1.25 9.67527 1.31585 9.55806 1.43306C9.44085 1.55027 9.375 1.70924 9.375 1.875V2.52656C7.60894 2.67654 5.95282 3.44624 4.69953 4.69953C3.44624 5.95282 2.67654 7.60894 2.52656 9.375H1.875C1.70924 9.375 1.55027 9.44085 1.43306 9.55806C1.31585 9.67527 1.25 9.83424 1.25 10C1.25 10.1658 1.31585 10.3247 1.43306 10.4419C1.55027 10.5592 1.70924 10.625 1.875 10.625H2.52656C2.67654 12.3911 3.44624 14.0472 4.69953 15.3005C5.95282 16.5538 7.60894 17.3235 9.375 17.4734V18.125C9.375 18.2908 9.44085 18.4497 9.55806 18.5669C9.67527 18.6842 9.83424 18.75 10 18.75C10.1658 18.75 10.3247 18.6842 10.4419 18.5669C10.5592 18.4497 10.625 18.2908 10.625 18.125V17.4734C12.3911 17.3235 14.0472 16.5538 15.3005 15.3005C16.5538 14.0472 17.3235 12.3911 17.4734 10.625H18.125C18.2908 10.625 18.4497 10.5592 18.5669 10.4419C18.6842 10.3247 18.75 10.1658 18.75 10C18.75 9.83424 18.6842 9.67527 18.5669 9.55806C18.4497 9.44085 18.2908 9.375 18.125 9.375ZM15.625 10.625H16.2188C16.0725 12.0587 15.4361 13.398 14.4171 14.4171C13.398 15.4361 12.0587 16.0725 10.625 16.2188V15.625C10.625 15.4592 10.5592 15.3003 10.4419 15.1831C10.3247 15.0658 10.1658 15 10 15C9.83424 15 9.67527 15.0658 9.55806 15.1831C9.44085 15.3003 9.375 15.4592 9.375 15.625V16.2188C7.94131 16.0725 6.60196 15.4361 5.58292 14.4171C4.56388 13.398 3.92754 12.0587 3.78125 10.625H4.375C4.54076 10.625 4.69973 10.5592 4.81694 10.4419C4.93415 10.3247 5 10.1658 5 10C5 9.83424 4.93415 9.67527 4.81694 9.55806C4.69973 9.44085 4.54076 9.375 4.375 9.375H3.78125C3.92754 7.94131 4.56388 6.60196 5.58292 5.58292C6.60196 4.56388 7.94131 3.92754 9.375 3.78125V4.375C9.375 4.54076 9.44085 4.69973 9.55806 4.81694C9.67527 4.93415 9.83424 5 10 5C10.1658 5 10.3247 4.93415 10.4419 4.81694C10.5592 4.69973 10.625 4.54076 10.625 4.375V3.78125C12.0587 3.92754 13.398 4.56388 14.4171 5.58292C15.4361 6.60196 16.0725 7.94131 16.2188 9.375H15.625C15.4592 9.375 15.3003 9.44085 15.1831 9.55806C15.0658 9.67527 15 9.83424 15 10C15 10.1658 15.0658 10.3247 15.1831 10.4419C15.3003 10.5592 15.4592 10.625 15.625 10.625ZM13.125 10C13.125 10.6181 12.9417 11.2223 12.5983 11.7362C12.255 12.2501 11.7669 12.6506 11.1959 12.8871C10.6249 13.1236 9.99653 13.1855 9.39034 13.065C8.78415 12.9444 8.22733 12.6467 7.79029 12.2097C7.35325 11.7727 7.05562 11.2158 6.93505 10.6097C6.81447 10.0035 6.87635 9.37513 7.11288 8.80411C7.3494 8.2331 7.74994 7.74504 8.26384 7.40166C8.77775 7.05828 9.38193 6.875 10 6.875C10.8288 6.875 11.6237 7.20424 12.2097 7.79029C12.7958 8.37634 13.125 9.1712 13.125 10Z" fill="white" fill-opacity="0.75"/></g></svg>
-        <span class="tab-nav__label">Прогнози</span>
+        <span class="tab-nav__label">Predictions</span>
       </a>
       <a class="tab-nav__item tab-nav__item--3" href="rankings.html">
         <svg class="tab-nav__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M18.125 5H16.25V3.75C16.25 3.58424 16.1842 3.42527 16.0669 3.30806C15.9497 3.19085 15.7908 3.125 15.625 3.125H4.375C4.20924 3.125 4.05027 3.19085 3.93306 3.30806C3.81585 3.42527 3.75 3.58424 3.75 3.75V5H1.875C1.54348 5 1.22554 5.1317 0.991116 5.36612C0.756696 5.60054 0.625 5.91848 0.625 6.25V7.5C0.625 8.3288 0.95424 9.12366 1.54029 9.70971C1.83047 9.99989 2.17497 10.2301 2.55411 10.3871C2.93326 10.5442 3.33962 10.625 3.75 10.625H4.03516C4.40332 11.7917 5.10529 12.825 6.0543 13.5971C7.00331 14.3693 8.15778 14.8464 9.375 14.9695V16.875H4.90891C4.74315 16.875 4.58418 16.9408 4.46697 17.0581C4.34976 17.1753 4.28391 17.3342 4.28391 17.5C4.28391 17.6658 4.34976 17.8247 4.46697 17.9419C4.58418 18.0592 4.74315 18.125 4.90891 18.125H15.0911C15.2569 18.125 15.4158 18.0592 15.533 17.9419C15.6502 17.8247 15.7161 17.6658 15.7161 17.5C15.7161 17.3342 15.6502 17.1753 15.533 17.0581C15.4158 16.9408 15.2569 16.875 15.0911 16.875H10.625V14.9672C13.1203 14.7148 15.1906 12.9641 15.9438 10.625H16.25C17.0788 10.625 17.8737 10.2958 18.4597 9.70971C19.0458 9.12366 19.375 8.3288 19.375 7.5V6.25C19.375 5.91848 19.2433 5.60054 19.0089 5.36612C18.7745 5.1317 18.4565 5 18.125 5ZM3.75 9.375C3.25272 9.375 2.77581 9.17746 2.42417 8.82583C2.07254 8.4742 1.875 7.99728 1.875 7.5V6.25H3.75V8.75C3.75 8.95833 3.76016 9.16667 3.78047 9.375H3.75ZM18.125 7.5C18.125 7.99728 17.9275 8.4742 17.5758 8.82583C17.2242 9.17746 16.7473 9.375 16.25 9.375H16.2109C16.2366 9.14411 16.2496 8.912 16.25 8.67969V6.25H18.125V7.5Z" fill="white" fill-opacity="0.75"/></g></svg>
-        <span class="tab-nav__label">Класиране</span>
+        <span class="tab-nav__label">Rankings</span>
       </a>
       <a class="tab-nav__item tab-nav__item--4" href="achievements.html">
         <svg class="tab-nav__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M17.9276 7.49997C17.9283 6.34138 17.6362 5.2014 17.0784 4.18593C16.5206 3.17045 15.7152 2.31241 14.737 1.69151C13.7589 1.0706 12.6396 0.706975 11.4833 0.634393C10.327 0.561812 9.1711 0.782634 8.12297 1.27635C7.07484 1.77006 6.16848 2.52065 5.48807 3.45841C4.80766 4.39616 4.37528 5.49066 4.23109 6.64025C4.08689 7.78983 4.23556 8.95721 4.66328 10.034C5.091 11.1107 5.78391 12.0619 6.67763 12.7992V18.75C6.67756 18.8566 6.70474 18.9614 6.7566 19.0545C6.80847 19.1476 6.88328 19.226 6.97394 19.282C7.0646 19.3381 7.16809 19.37 7.27458 19.3748C7.38106 19.3796 7.487 19.357 7.58232 19.3093L11.0526 17.5781L14.5237 19.3133C14.6107 19.3549 14.7062 19.376 14.8026 19.375C14.9684 19.375 15.1274 19.3091 15.2446 19.1919C15.3618 19.0747 15.4276 18.9157 15.4276 18.75V12.7992C16.2096 12.1552 16.8393 11.346 17.2716 10.4298C17.7038 9.51356 17.9278 8.51302 17.9276 7.49997ZM5.42763 7.49997C5.42763 6.38745 5.75753 5.29992 6.37562 4.37489C6.9937 3.44986 7.8722 2.72889 8.90004 2.30315C9.92787 1.87741 11.0589 1.76601 12.15 1.98305C13.2412 2.2001 14.2434 2.73582 15.0301 3.5225C15.8168 4.30917 16.3525 5.31144 16.5696 6.40259C16.7866 7.49373 16.6752 8.62473 16.2495 9.65257C15.8237 10.6804 15.1027 11.5589 14.1777 12.177C13.2527 12.7951 12.1652 13.125 11.0526 13.125C9.5613 13.1233 8.13152 12.5302 7.07698 11.4756C6.02245 10.4211 5.42929 8.99131 5.42763 7.49997ZM6.67763 7.49997C6.67763 6.63468 6.93422 5.78882 7.41495 5.06935C7.89568 4.34989 8.57897 3.78913 9.37839 3.458C10.1778 3.12686 11.0575 3.04022 11.9062 3.20904C12.7548 3.37785 13.5344 3.79452 14.1462 4.40638C14.7581 5.01823 15.1748 5.79778 15.3436 6.64645C15.5124 7.49512 15.4257 8.37478 15.0946 9.17421C14.7635 9.97364 14.2027 10.6569 13.4833 11.1377C12.7638 11.6184 11.9179 11.875 11.0526 11.875C9.89269 11.8737 8.78061 11.4124 7.96041 10.5922C7.14021 9.77199 6.67887 8.65991 6.67763 7.49997Z" fill="white" fill-opacity="0.75"/></g></svg>
-        <span class="tab-nav__label">Подвизи</span>
+        <span class="tab-nav__label">Awards</span>
         <span class="tab-nav__dot" aria-hidden="true"></span>
       </a>
       <a class="tab-nav__item tab-nav__item--5" href="rules.html">
         <svg class="tab-nav__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g><g><path d="M12.807 5.59591C12.6675 5.59591 12.5337 5.54071 12.4351 5.44245C12.3365 5.3442 12.281 5.21094 12.281 5.07199V1.05263H4.7368C4.31821 1.05316 3.91692 1.21903 3.62093 1.51386C3.32494 1.80869 3.15842 2.20842 3.15789 2.62538V17.3746C3.15842 17.7916 3.32494 18.1913 3.62093 18.4861C3.91692 18.781 4.31821 18.9468 4.7368 18.9474H15.2632C15.6818 18.9468 16.0831 18.781 16.3791 18.4861C16.6751 18.1913 16.8416 17.7916 16.8421 17.3746V5.59591H12.807ZM13.8599 14.753H6.14006C6.00043 14.753 5.86652 14.6978 5.76779 14.5994C5.66906 14.5011 5.61359 14.3677 5.61359 14.2286C5.61359 14.0895 5.66906 13.9562 5.76779 13.8578C5.86652 13.7595 6.00043 13.7042 6.14006 13.7042H13.8589C13.9986 13.7042 14.1325 13.7595 14.2312 13.8578C14.33 13.9562 14.3854 14.0895 14.3854 14.2286C14.3854 14.3677 14.33 14.5011 14.2312 14.5994C14.1325 14.6978 13.9996 14.753 13.8599 14.753ZM13.8589 11.6075H6.14006C6.00043 11.6075 5.86652 11.5523 5.76779 11.4539C5.66906 11.3556 5.61359 11.2222 5.61359 11.0831C5.61359 10.944 5.66906 10.8107 5.76779 10.7123C5.86652 10.614 6.00043 10.5587 6.14006 10.5587H13.8589C13.9986 10.5587 14.1325 10.614 14.2312 10.7123C14.33 10.8107 14.3854 10.944 14.3854 11.0831C14.3854 11.2222 14.33 11.3556 14.2312 11.4539C14.1325 11.5523 13.9986 11.6075 13.8589 11.6075ZM13.8589 8.46205H6.14006C6.00043 8.46205 5.86652 8.4068 5.76779 8.30845C5.66906 8.2101 5.61359 8.07672 5.61359 7.93763C5.61359 7.79855 5.66906 7.66516 5.76779 7.56681C5.86652 7.46847 6.00043 7.41322 6.14006 7.41322H13.8589C13.9986 7.41322 14.1325 7.46847 14.2312 7.56681C14.33 7.66516 14.3854 7.79855 14.3854 7.93763C14.3854 8.07672 14.33 8.2101 14.2312 8.30845C14.1325 8.4068 13.9986 8.46205 13.8589 8.46205Z" fill="white" fill-opacity="0.75"/><path d="M13.3333 1.35942V4.54767H16.534L13.3333 1.35942Z" fill="white" fill-opacity="0.75"/></g></g></svg>
-        <span class="tab-nav__label">Правила</span>
+        <span class="tab-nav__label">Rules</span>
       </a>
     </nav>
   </div>
@@ -586,7 +588,7 @@
     // The points and position count from one filter's numbers to the other's (data-counts),
     // fast at first and settling on the new value; thousands get a space, as in "10 083"
     function formatCount(n) {
-      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     }
     function countTo(el, to) {
       var from = parseInt(el.textContent.replace(/\D/g, ''), 10) || 0;

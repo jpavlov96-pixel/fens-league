@@ -21,6 +21,8 @@
   var KEY = 'fens-next-prediction';
   var A = 'assets/lobby-main/';
   var CARDS = 'assets/trump-cards/';
+  var L = window.fensEn || { on: false, team: function (n) { return n; }, date: function (d) { return d; }, t: function (bg) { return bg; } };
+  var tx = L.t; // English on English pages (components/lang.js)
 
   // The six power cards (official names)
   var TRUMPS = [
@@ -49,6 +51,27 @@
       short: 'При победа без допуснат гол: +2 точки.',
       panel: 'При победа без допуснат гол получаваш <b>+2 точки.</b>' }
   ];
+  // English pages: the official English names (docs/fan-league-rules-en.md) and texts
+  if (L.on) {
+    var EN = {
+      even: ['Draw', 'The only way to predict a <b>draw</b>. No team is used. A correct draw earns 3 points, the exact drawn score 4.',
+        'The only way to predict a draw.', 'A drawn prediction is <b>valid</b>.'],
+      repeat: ['Reuse', 'Pick an <b>already used team</b> to win once more. The team stays used, the points are the usual ones.',
+        'Pick an already used team to win.', 'Pick an <b>already used</b> team again.'],
+      scorer: ['Goalscorer', 'Pick a player from the match. If they score in regular or stoppage time, your points <b>double</b>.',
+        'If the chosen player scores: double points.', 'If the chosen player scores, your points <b>double</b>.'],
+      'all-or-nothing': ['All or Nothing', 'Exact score only: the right one earns <b>6 points</b>, any other result 0.',
+        'Exact score only: 6 points or 0.', 'The exact score earns <b>6 points</b>, otherwise 0.'],
+      rest: ['Skip Round', 'You skip the round and get <b>1 point</b> without using a team. Your streak is kept.',
+        'Skip the round and take 1 point.', 'You skip the round and get <b>1 point</b>.'],
+      'clean-sheet': ['Clean Sheet', 'You get <b>2 extra points</b> if your team wins without conceding. Otherwise you get the usual points for your prediction.',
+        'A win without conceding: +2 points.', 'A win without conceding gets you <b>+2 points.</b>']
+    };
+    TRUMPS.forEach(function (t) {
+      var e = EN[t.id];
+      t.name = e[0]; t.rule = e[1]; t.short = e[2]; t.panel = e[3];
+    });
+  }
 
   // Already used this half-season (sample, the same as the lobby's Козове: 4 available / 2 used,
   // the user's request 2026-11-16)
@@ -77,7 +100,7 @@
   // Why a card can't be added ('' = it can). An available card can be added at any time (the
   // user's request, 2026-11-16); only a used one can't. Whether it then counts is mismatch().
   function blocked(id) {
-    return USED.indexOf(id) >= 0 ? 'Вече е използван този полусезон.' : '';
+    return USED.indexOf(id) >= 0 ? tx('Вече е използван този полусезон.', 'Already used this half-season.') : '';
   }
 
   // The card that's on but won't count with the prediction as it is ('' = it counts, or there
@@ -112,7 +135,7 @@
   // the gold strip's text for a card that won't be applied
   function mismatchText(p) {
     var t = trumpOf(mismatch(p));
-    return t ? 'Коз <b>“' + t.name + '”</b> няма да бъде приложен.' : '';
+    return t ? tx('Коз <b>“' + t.name + '”</b> няма да бъде приложен.', 'Power card <b>“' + t.name + '”</b> won’t be applied.') : '';
   }
 
   // Keeps the pick and the card in step after a change (the user's request, 2026-11-16: a draw
@@ -188,8 +211,8 @@
           '<span class="trump-label__card trump-label__card--2"><img src="' + CARDS + 'a-small.webp" alt=""></span>' +
           '<span class="trump-label__card trump-label__card--3"><img src="' + CARDS + 'a-small.webp" alt=""></span>' +
         '</span>' +
-        '<p class="trump-label__text"><span>Активен коз:</span> <strong>“' + esc(titleCase(t.name)) + '”</strong></p>' +
-        '<button class="trump-label__remove" type="button" data-trump-off>Премахни <span class="trump-label__close"><img src="' + A + 'icon-close.svg" alt=""></span></button>' +
+        '<p class="trump-label__text"><span>' + tx('Активен коз:', 'Active card:') + '</span> <strong>“' + esc(titleCase(t.name)) + '”</strong></p>' +
+        '<button class="trump-label__remove" type="button" data-trump-off>' + tx('Премахни', 'Remove') + ' <span class="trump-label__close"><img src="' + A + 'icon-close.svg" alt=""></span></button>' +
       '</div>';
   }
 

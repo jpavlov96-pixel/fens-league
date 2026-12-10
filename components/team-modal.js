@@ -21,11 +21,13 @@
   var cards = document.querySelectorAll('[data-team-list]');
   if (!cards.length) return;
   var CARD = '.team-card, .team-card-02';
+  var L = window.fensEn || { on: false, team: function (n) { return n; }, date: function (d) { return d; }, t: function (bg) { return bg; } };
+  var tx = L.t; // English on English pages (components/lang.js)
 
   // Figma's sample values per state: rank, points, matches
   var SAMPLE = [
-    { rank: '3-то', points: '30', matches: '13' },
-    { rank: '6-то', points: '21', matches: '14' }
+    { rank: tx('3-то', '3rd'), points: '30', matches: '13' },
+    { rank: tx('6-то', '6th'), points: '21', matches: '14' }
   ];
 
   var A = 'assets/lobby-main/';
@@ -46,15 +48,15 @@
   root.hidden = true;
   root.innerHTML =
     '<div class="team-modal__backdrop" data-close></div>' +
-    '<div class="team-modal__sheet" role="dialog" aria-modal="true" aria-label="Отбори">' +
+    '<div class="team-modal__sheet" role="dialog" aria-modal="true" aria-label="' + tx('Отбори', 'Teams') + '">' +
       '<div class="team-modal__card"><img class="team-modal__card-bgr" alt=""></div>' +
       '<div class="team-modal__head card-head">' +
         '<div class="card-head__left">' +
-          '<h2 class="card__title">Отбори</h2>' +
+          '<h2 class="card__title">' + tx('Отбори', 'Teams') + '</h2>' +
           '<div class="filter" role="tablist">' +
-            '<button class="filter__item" type="button" role="tab">Налични</button>' +
+            '<button class="filter__item" type="button" role="tab">' + tx('Налични', 'Available') + '</button>' +
             '<img src="' + A + 'filter-divider.svg" alt="" width="5" height="10">' +
-            '<button class="filter__item" type="button" role="tab">Използвани</button>' +
+            '<button class="filter__item" type="button" role="tab">' + tx('Използвани', 'Used') + '</button>' +
           '</div>' +
         '</div>' +
         '<p class="card-head__count"><span class="team-modal__count"></span></p>' +
@@ -63,14 +65,14 @@
         '<img class="team-modal__side" data-step="-1" alt="">' +
         '<span class="team-modal__main"><img class="team-modal__glow" alt=""><img class="team-modal__crest" alt=""></span>' +
         '<img class="team-modal__side" data-step="1" alt="">' +
-        '<button class="team-modal__chevron team-modal__chevron--prev" type="button" data-step="-1" aria-label="Предишен отбор"><img data-icon="chevron-left" alt=""></button>' +
-        '<button class="team-modal__chevron team-modal__chevron--next" type="button" data-step="1" aria-label="Следващ отбор"><img data-icon="chevron-right" alt=""></button>' +
+        '<button class="team-modal__chevron team-modal__chevron--prev" type="button" data-step="-1" aria-label="' + tx('Предишен отбор', 'Previous team') + '"><img data-icon="chevron-left" alt=""></button>' +
+        '<button class="team-modal__chevron team-modal__chevron--next" type="button" data-step="1" aria-label="' + tx('Следващ отбор', 'Next team') + '"><img data-icon="chevron-right" alt=""></button>' +
       '</div>' +
-      '<p class="team-modal__rank"><strong></strong><i> </i><span>място</span></p>' +
+      '<p class="team-modal__rank"><strong></strong><i> </i><span>' + tx('място', 'place') + '</span></p>' +
       '<p class="team-modal__name"></p>' +
       '<div class="team-modal__totals">' +
-        '<p><span>Точки:</span><strong data-points></strong></p><i></i>' +
-        '<p><span>Мачове:</span><strong data-matches></strong></p>' +
+        '<p><span>' + tx('Точки:', 'Points:') + '</span><strong data-points></strong></p><i></i>' +
+        '<p><span>' + tx('Мачове:', 'Matches:') + '</span><strong data-matches></strong></p>' +
       '</div>' +
       '<div class="team-modal__info"></div>' +
       '<div class="team-modal__shirts">' +
@@ -79,33 +81,33 @@
       '</div>' +
       '<div class="team-modal__divider"></div>' +
       '<div class="team-modal__rows">' +
-        row('Треньор:', 'Игор Йовичевич') + row('Топ Играч:', 'Ивайло Чочев') + row('Титли:', '4') +
-        '<p class="team-modal__row team-modal__form"><span>Форма:</span><img src="' + A + 'team-form.svg" alt="" width="66" height="10"></p>' +
+        row(tx('Треньор:', 'Coach:'), tx('Игор Йовичевич', 'Igor Jovićević')) + row(tx('Топ Играч:', 'Top Player:'), tx('Ивайло Чочев', 'Ivaylo Chochev')) + row(tx('Титли:', 'Titles:'), '4') +
+        '<p class="team-modal__row team-modal__form"><span>' + tx('Форма:', 'Form:') + '</span><img src="' + A + 'team-form.svg" alt="" width="66" height="10"></p>' +
         '<p class="team-modal__badges"><b class="is-win">W</b><b class="is-lose">L</b><b class="is-win">W</b><b class="is-win">W</b><b class="is-draw">D</b></p>' +
       '</div>' +
       '<div class="team-modal__stats">' +
-        stat('', 'football', 'Голове:', '0') + stat('', 'trophy', 'Победи:', '0') +
-        stat('team-modal__stat--80', 'close-circle', 'Загуби:', '0') + stat('team-modal__stat--56', 'statistics', 'ГР:', '32:9') +
+        stat('', 'football', tx('Голове:', 'Goals:'), '0') + stat('', 'trophy', tx('Победи:', 'Wins:'), '0') +
+        stat('team-modal__stat--80', 'close-circle', tx('Загуби:', 'Losses:'), '0') + stat('team-modal__stat--56', 'statistics', tx('ГР:', 'GD:'), '32:9') +
       '</div>' +
       // its "Прогнозирай" opens the prediction sheet (components/prediction-sheet.js). The match
       // is Кръг 7's ЦСКА – Лудогорец (Прогнози's list), so the title says Кръг 7 (Figma: Кръг 9)
       '<div class="team-modal__next" data-predict-list="Кръг 7">' +
-        '<p class="team-modal__next-title">Предстоящ Мач <img src="' + A + 'team-modal-dot.svg" alt="" width="4" height="4"> Кръг 7</p>' +
+        '<p class="team-modal__next-title">' + tx('Предстоящ Мач', 'Next Match') + ' <img src="' + A + 'team-modal-dot.svg" alt="" width="4" height="4"> ' + tx('Кръг 7', 'Round 7') + '</p>' +
         // match-card 404:12582 (Налични) and 404:12606 (Използвани: both teams used)
         '<div class="match-card" data-for="0">' +
-          '<div class="time-stamp time-stamp--dark"><span>Четвъртък, 22/11 13:00ч.</span></div>' +
+          '<div class="time-stamp time-stamp--dark"><span data-date="Четвъртък, 22/11 13:00ч.">' + L.date('Четвъртък, 22/11 13:00ч.') + '</span></div>' +
           '<div class="match-card__teams">' +
-            '<div class="team-logo team-logo--02"><img src="assets/crests/cska-small.webp" alt=""><span class="team-logo__name">ЦСКА</span></div>' +
-            '<div class="match-card__middle match-card__middle--action"><button class="secondary-btn" type="button">Прогнозирай</button></div>' +
-            '<div class="team-logo team-logo--02"><img src="assets/crests/ludogorets-small.webp" alt=""><span class="team-logo__name">Лудогорец<br>Разград</span></div>' +
+            '<div class="team-logo team-logo--02"><img src="assets/crests/cska-small.webp" alt=""><span class="team-logo__name" data-name="ЦСКА">' + L.team('ЦСКА') + '</span></div>' +
+            '<div class="match-card__middle match-card__middle--action"><button class="secondary-btn" type="button">' + tx('Прогнозирай', 'Predict') + '</button></div>' +
+            '<div class="team-logo team-logo--02"><img src="assets/crests/ludogorets-small.webp" alt=""><span class="team-logo__name" data-name="Лудогорец\nРазград">' + L.team('Лудогорец<br>Разград') + '</span></div>' +
           '</div>' +
         '</div>' +
         '<div class="match-card" data-for="1">' +
-          '<div class="time-stamp time-stamp--dark"><span>Петък, 23/11 14:30ч.</span></div>' +
+          '<div class="time-stamp time-stamp--dark"><span>' + L.date('Петък, 23/11 14:30ч.') + '</span></div>' +
           '<div class="match-card__teams">' +
-            '<div class="team-logo team-logo--02 team-logo--disabled"><img src="assets/crests/arda-small.webp" alt=""><span class="team-logo__name">Aрда Кърджали</span><span class="team-logo__used team-logo__used--left">К3</span></div>' +
-            '<div class="match-card__middle match-card__middle--unavailable"><p class="match-card__note">И двата отбора са използвани.</p></div>' +
-            '<div class="team-logo team-logo--02 team-logo--disabled"><img src="assets/crests/botev-vratsa-small.webp" alt=""><span class="team-logo__name">Ботев Враца</span><span class="team-logo__used">К5</span></div>' +
+            '<div class="team-logo team-logo--02 team-logo--disabled"><img src="assets/crests/arda-small.webp" alt=""><span class="team-logo__name">' + L.team('Арда Кърджали') + '</span><span class="team-logo__used team-logo__used--left">' + tx('К3', 'R3') + '</span></div>' +
+            '<div class="match-card__middle match-card__middle--unavailable"><p class="match-card__note">' + tx('И двата отбора са използвани.', 'Both teams are used.') + '</p></div>' +
+            '<div class="team-logo team-logo--02 team-logo--disabled"><img src="assets/crests/botev-vratsa-small.webp" alt=""><span class="team-logo__name">' + L.team('Ботев Враца') + '</span><span class="team-logo__used">' + tx('К5', 'R5') + '</span></div>' +
           '</div>' +
         '</div>' +
       '</div>' +
