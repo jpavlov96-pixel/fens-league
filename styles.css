@@ -93,7 +93,7 @@ img { display: block; }
   padding: 0 10px;
   overflow: hidden;
   background:
-    url("assets/lobby-main/app-header-bgr.png") center / cover no-repeat;
+    url("assets/lobby-main/app-header-bgr-green.png") center / cover no-repeat;
 }
 
 /* divider */
