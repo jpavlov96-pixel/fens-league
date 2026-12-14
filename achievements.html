@@ -68,6 +68,20 @@
       </div>
     </section>
 
+    <!-- Figma: "7.1 - Achievemens / All" (662:41779), "7.2 - … / In Progress" (671:25069),
+         "7.3 - … / Completed" (671:24872): tab_list_primary, then the аchievement-cards
+         (drawn by components/achievements.js, which also opens their sheet, 7.4) -->
+    <section class="content-bottom content-bottom--achievements">
+      <div class="tab-primary-row">
+        <div class="tab-primary" role="tablist">
+          <button class="tab-primary__item is-active" type="button" role="tab" aria-selected="true" data-ach-tab="all">Всички (<span data-ach-count></span>)</button>
+          <button class="tab-primary__item" type="button" role="tab" aria-selected="false" data-ach-tab="progress">В Процес (<span data-ach-count></span>)</button>
+          <button class="tab-primary__item" type="button" role="tab" aria-selected="false" data-ach-tab="done">Изпълнени (<span data-ach-count></span>)</button>
+        </div>
+      </div>
+      <div class="ach-list" data-ach-list></div>
+    </section>
+
     <!-- Figma: bottom tab bar, "Frame 181" (299:9412); Подвизи is this page -->
     <nav class="tab-nav" aria-label="Главно меню">
       <span class="tab-nav__active" aria-hidden="true" style="left: 218px; width: 66px"></span>
@@ -101,5 +115,6 @@
   <script src="components/page-motion.js"></script>
   <script src="components/tab-nav.js"></script>
   <script src="components/hero-intro.js"></script>
+  <script src="components/achievements.js"></script>
 </body>
 </html>
