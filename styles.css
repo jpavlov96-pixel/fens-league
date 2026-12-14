@@ -5746,3 +5746,358 @@ html.htp-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .htp__panel, .htp__visual, .htp__layer { transition-duration: 0.01s; }
 }
+
+/* ===================================================================
+   Season sheet: Прогнози's "Сезон" chip, Figma section 2113:31281
+   (2.3 modal 579:27740, 2.4 dropdown 579:28035, 2.5 Класация 579:29961);
+   script: components/season-sheet.js
+   =================================================================== */
+.season-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.season-sheet[hidden] { display: none; }
+
+html.season-sheet-open,
+html.season-sheet-open body { overflow: hidden; }
+
+.season-sheet__backdrop {
+  position: absolute;
+  inset: 0;
+  background: #000000bf;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+/* modal: the handle, then the sheet, 8px apart; follows the screen width */
+.season-sheet__panel {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translate(-50%, calc(100% + 16px));
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.season-sheet.is-open .season-sheet__backdrop { opacity: 1; }
+.season-sheet.is-open .season-sheet__panel { transform: translate(-50%, 0); }
+.season-sheet.is-closing .season-sheet__panel { transition-duration: 0.25s; transition-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+
+.season-sheet__handle {
+  flex: none;
+  width: 155px;
+  height: 4px;
+  border-radius: 77px;
+  background: #bdbdbd;
+  opacity: 0.75;
+  touch-action: none;
+}
+
+.season-sheet__sheet {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-height: min(660px, calc(100dvh - 40px));
+  padding: 10px 10px 20px;
+  border-top: 3px solid #5c5c5c;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(92.04deg, #1a1a1a 0%, #111111 100%);
+  overflow: hidden;
+}
+
+/* tab-list-v2 */
+.season-sheet__tabs {
+  flex: none;
+  display: flex;
+  gap: 5px;
+  touch-action: none;
+}
+
+.season-tab {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 33px;
+  padding: 8px 10px;
+  border: 1px solid #ffffff26;
+  border-radius: 8px;
+  background: #242424;
+  color: #dbdbdb;
+  font: 400 13px/15px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.season-tab--fit { flex: none; }
+
+.season-tab.is-active {
+  border-color: #ffffff80;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* Podium, shown on the active Класация tab only */
+.season-tab__icon {
+  display: none;
+  width: 10.9px;
+  height: 12px;
+  margin: 0 0.55px;
+}
+
+.season-tab.is-active .season-tab__icon { display: block; }
+
+/* content-bot */
+.season-sheet__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.season-sheet__row {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+}
+
+.season-sheet__title {
+  flex: 1 0 0;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #ffffff;
+  font: 700 18px/normal Montserrat, sans-serif;
+  font-feature-settings: "locl" 0;
+}
+
+/* dropdown-btn */
+.season-drop__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 8px 10px;
+  border: 1px solid #bcbcbc;
+  border-radius: 6px;
+  background: #e8e8ea;
+  color: #434343;
+  font: italic 400 12px/10px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.season-drop__btn img {
+  width: 11px;
+  height: 6.19px;
+  transition: transform 0.2s;
+}
+
+.season-drop__btn[aria-expanded="true"] img { transform: rotate(180deg); }
+
+/* dropdown: 160 × 252, 8px under the button, right-aligned with it */
+.season-drop__menu {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  gap: 5px;
+  width: 160px;
+  height: 252px;
+  padding: 5px;
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.season-drop__menu[hidden] { display: none; }
+
+.season-drop__items {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.season-drop__items::-webkit-scrollbar { display: none; }
+
+.season-drop__item {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #3a3a3a;
+  font: 400 13px/normal "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.season-drop__item.is-active {
+  background: #e5e5e5;
+  color: #1b1b1b;
+  font-weight: 700;
+}
+
+.season-drop__bar { flex: none; width: 3px; }
+
+.season-drop__thumb {
+  width: 3px;
+  height: 80px;
+  border-radius: 6px;
+  background: #0000001a;
+}
+
+/* season-events: match-card × 7 */
+.season-events {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.season-match {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid #4a4a4a59;
+  border-radius: 12px;
+  background: linear-gradient(161.87deg, #18181833 0%, #6d6d6d26 100%);
+  box-shadow: 0 4px 12px #00000040;
+}
+
+.season-match__team {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.season-match__team img {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.season-match__team span {
+  flex: 1 0 0;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: #ffffff;
+  font: 500 13px/14px "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.season-match__team--away span { text-align: right; }
+
+.season-match__time {
+  flex: none;
+  width: 50px;
+  color: #bfbfbf;
+  font: italic 400 11px/normal "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-align: center;
+}
+
+/* standing-table */
+.standing-table {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.standing-row {
+  box-sizing: border-box;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 5px;
+  border: 1px solid #ffffff0d;
+  border-radius: 8px;
+  background: #f2f2f214;
+  color: #dbdbdb;
+  font: 400 13px/normal "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.standing-row > span {
+  flex: none;
+  width: 30px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.standing-row > .standing-row__pos { width: 18px; color: #ffffff; }
+
+.standing-row > .standing-row__team {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #ffffff;
+  font-style: italic;
+  text-align: left;
+}
+
+.standing-row__team img { flex: none; width: 18px; height: 18px; object-fit: contain; }
+.standing-row__team span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.standing-row > .standing-row__pts { color: #ffffff; font-weight: 700; }
+
+.standing-row--head {
+  height: 24px;
+  border: 0;
+  background: #ffffff08;
+  color: #929295;
+  font-style: italic;
+}
+
+.standing-row--head > .standing-row__pos,
+.standing-row--head > .standing-row__team { color: #929295; }
+.standing-row--head > .standing-row__pts { color: #dbdbdb; }
+
+@media (prefers-reduced-motion: reduce) {
+  .season-sheet__panel, .season-sheet__backdrop { transition: none; }
+}

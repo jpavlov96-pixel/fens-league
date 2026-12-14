@@ -151,7 +151,7 @@
           <button class="tab-item-02" type="button" role="tab" aria-selected="false">
             <span class="tab-item-02__content">Текущ <img src="assets/lobby-main/dot-inactive.svg" alt=""> Кръг 6</span>
           </button>
-          <button class="tab-item-02 tab-item-02--icon" type="button" role="tab" aria-selected="false">
+          <button class="tab-item-02 tab-item-02--icon" type="button" aria-haspopup="dialog" data-season-open>
             <span class="tab-item-02__calendar"><img src="assets/lobby-main/icon-calendar.svg" alt=""></span>
             <span class="tab-item-02__content">Сезон</span>
           </button>
@@ -473,6 +473,7 @@
   <script src="components/trump-carousel.js"></script>
   <script src="components/card-fx.js"></script>
   <script src="components/prediction-sheet.js"></script>
+  <script src="components/season-sheet.js"></script>
   <script>
     // Прогнози's own switches: the three tabs (График / Отбори / История), the round tabs
     // of the schedule, the prediction-container's two rounds and the trump label's "Премахни"
@@ -543,8 +544,8 @@
       }
 
       // tab-list Layout 02: Следващ = Next Round's matches, Текущ = Current Round's (396:20998);
-      // Сезон is still waiting for its bottom sheet, so the list stays as it is for it
-      single(list('.tab-item-02'), function (item, i) {
+      // Сезон isn't a tab: it opens the season sheet (components/season-sheet.js) and the round stays
+      single(list('.tab-item-02:not([data-season-open])'), function (item, i) {
         list('.tab-item-02__content img').forEach(function (dot) {
           dot.src = 'assets/lobby-main/' + (dot.closest('.tab-item-02') === item ? 'dot-active.svg' : 'dot-inactive.svg');
         });
