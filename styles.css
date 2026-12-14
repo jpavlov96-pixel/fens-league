@@ -72,7 +72,7 @@ img { display: block; }
   right: 0;
   height: 180px;
   /* centred on x 187 of the 375px frame, radii 243 × 116.64 */
-  background: radial-gradient(243px 116.64px at calc(50% - 0.5px) 0, #29a85e 0%, #171818 100%);
+  background: radial-gradient(243px 116.64px at calc(50% - 0.5px) 0, #e42313 0%, #171818 100%);
 }
 
 /* ---------- Mobile-Header-LogIn (238:6772) ---------- */
@@ -93,7 +93,7 @@ img { display: block; }
   padding: 0 10px;
   overflow: hidden;
   background:
-    url("assets/lobby-main/app-header-bgr-green.png") center / cover no-repeat;
+    url("assets/lobby-main/app-header-bgr.png") center / cover no-repeat;
 }
 
 /* divider */
