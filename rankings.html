@@ -85,37 +85,28 @@
         <!-- my position: place and points, then how far the next prize is -->
         <div class="card rank-card">
           <div class="rank-card__head">
-            <h2 class="card__title">Твоята позиция</h2>
-            <p class="rank-card__meta">След Кръг 6 от 26</p>
+            <h2 class="card__title">Твоята Позиция</h2>
+            <p class="rank-card__meta">След кръг 6 от 26</p>
           </div>
           <div class="history-section">
             <div class="history-stat">
               <span class="history-stat__label">Място<span class="rank-move rank-move--up rank-move--note">4</span></span>
-              <span class="history-stat__points"><span class="history-stat__number">#53</span></span>
+              <span class="history-stat__points"><span class="history-stat__unit history-stat__unit--pre">#</span><span class="history-stat__number">53</span></span>
             </div>
             <div class="history-stat">
               <span class="history-stat__label">Точки</span>
               <span class="history-stat__points"><span class="history-stat__number">29</span><span class="history-stat__unit">т.</span></span>
             </div>
           </div>
-          <div class="rank-next">
-            <div class="rank-next__row">
-              <p class="rank-next__label">Сега печелиш</p>
-              <p class="rank-next__prize">€50 фрийбет</p>
-            </div>
-            <div class="rank-next__bar"><i style="width: 94%"></i></div>
-            <div class="rank-next__row">
-              <p class="rank-next__note">Още <strong>2т.</strong> до топ 50</p>
-              <p class="rank-next__note">Следваща: <strong>€100 фрийбет</strong></p>
-            </div>
-          </div>
+          <!-- next-prize (Figma 646:30180) -->
+          <div class="rank-next-prize"><span>Следваща Награда (Топ 50)</span><span>€100 фрийбет</span></div>
         </div>
 
         <!-- the leaders: top 3 on the lobby's podium (the prize pictures were tried on it and
              taken off again at the user's request), then 4-13 and the five players around me: 15 rows (the user's choice) -->
         <div class="card rank-card">
           <div class="rank-card__head">
-            <h2 class="card__title">Топ играчи</h2>
+            <h2 class="card__title">Класиране</h2>
             <p class="rank-card__meta">10 083 играчи</p>
           </div>
           <div class="rank-podium">
@@ -173,12 +164,15 @@
         <!-- prizes: the lobby's awards and prize-table (273:8598), with my tier marked -->
         <div class="card rank-card">
           <div class="rank-card__head">
-            <h2 class="card__title">Награди за сезона</h2>
+            <h2 class="card__title">Награди за сезона:</h2>
           </div>
-          <div class="rank-awards">
-            <div class="rank-award"><img src="assets/lobby-main/awards-season-1st.png" alt="" loading="lazy"><p>1-во място</p></div>
-            <div class="rank-award"><img src="assets/lobby-main/awards-season-2nd.png" alt="" loading="lazy"><p>2-ро място</p></div>
-            <div class="rank-award"><img src="assets/lobby-main/awards-season-3rd.png" alt="" loading="lazy"><p>3-то място</p></div>
+          <div class="awards-podium">
+            <div class="awards">
+              <span class="awards__place awards__place--2"><img src="assets/lobby-main/awards-season-2nd.png" alt="2-ро място" loading="lazy"></span>
+              <span class="awards__place awards__place--1"><img src="assets/lobby-main/awards-season-1st.png" alt="1-во място" loading="lazy"></span>
+              <span class="awards__place awards__place--3"><img src="assets/lobby-main/awards-season-3rd.png" alt="3-то място" loading="lazy"></span>
+            </div>
+            <img class="podium" src="assets/lobby-main/podium.png" alt="">
           </div>
           <div class="prize-table">
             <div class="prize-table__head"><span>Позиция:</span><span>Награда:</span></div>
@@ -196,16 +190,16 @@
         </div>
 
         <!-- my tie-break numbers, in the order the rules use them (official rules §6) -->
-        <div class="card rank-card">
+        <div class="card rank-card rank-card--ties">
           <div class="rank-card__head">
-            <h2 class="card__title">При равни точки</h2>
+            <h2 class="card__title">При равни резултати печели:</h2>
           </div>
-          <p class="rules-lead">Тези три твои числа решават кой е по-напред, в този ред. Ако и те са равни, решава жребий.</p>
-          <div class="rank-ties">
-            <div class="rank-tie"><span class="rank-tie__order">1</span><p class="rank-tie__value">2</p><p class="rank-tie__label">Точни резултати</p><p class="rank-tie__hint">повече печели</p></div>
-            <div class="rank-tie"><span class="rank-tie__order">2</span><p class="rank-tie__value">4</p><p class="rank-tie__label">Познати изходи</p><p class="rank-tie__hint">повече печели</p></div>
-            <div class="rank-tie"><span class="rank-tie__order">3</span><p class="rank-tie__value">2<span>т.</span></p><p class="rank-tie__label">Бонус от козове</p><p class="rank-tie__hint">по-малко печели</p></div>
-          </div>
+          <ol class="tie-steps">
+            <li><span class="tie-steps__num">1</span><p><b>Точки</b><span>Играчът с <strong>повече</strong> точки.</span></p></li>
+            <li><span class="tie-steps__num">2</span><p><b>Точни Резултати</b><span>Играчът с <strong>повече</strong> познати точни резултати.</span></p></li>
+            <li><span class="tie-steps__num">3</span><p><b>Познати Изходи</b><span>Играчът с <strong>повече</strong> познати изходи.</span></p></li>
+            <li><span class="tie-steps__num">4</span><p><b>Бонус Точки от Козове</b><span>Играчът с <strong>по-малко</strong> бонус точки от козове.</span></p></li>
+          </ol>
           <a class="rules-more" href="rules.html" data-open-rules="5">Виж пълното правило <span class="season__chevron"><img src="assets/lobby-main/chevron-right.svg" alt=""></span></a>
         </div>
       </div>
@@ -216,37 +210,28 @@
         <!-- my position: place and points, then how far the next prize is -->
         <div class="card rank-card">
           <div class="rank-card__head">
-            <h2 class="card__title">Твоята позиция</h2>
-            <p class="rank-card__meta">След Кръг 6 от 13</p>
+            <h2 class="card__title">Твоята Позиция</h2>
+            <p class="rank-card__meta">След кръг 6 от 13</p>
           </div>
           <div class="history-section">
             <div class="history-stat">
               <span class="history-stat__label">Място<span class="rank-move rank-move--up rank-move--note">7</span></span>
-              <span class="history-stat__points"><span class="history-stat__number">#132</span></span>
+              <span class="history-stat__points"><span class="history-stat__unit history-stat__unit--pre">#</span><span class="history-stat__number">132</span></span>
             </div>
             <div class="history-stat">
               <span class="history-stat__label">Точки</span>
               <span class="history-stat__points"><span class="history-stat__number">14</span><span class="history-stat__unit">т.</span></span>
             </div>
           </div>
-          <div class="rank-next">
-            <div class="rank-next__row">
-              <p class="rank-next__label">Сега печелиш</p>
-              <p class="rank-next__prize is-none">Извън наградите</p>
-            </div>
-            <div class="rank-next__bar"><i style="width: 82%"></i></div>
-            <div class="rank-next__row">
-              <p class="rank-next__note">Още <strong>3т.</strong> до топ 50</p>
-              <p class="rank-next__note">Следваща: <strong>€10 фрийбет</strong></p>
-            </div>
-          </div>
+          <!-- next-prize (Figma 646:30180) -->
+          <div class="rank-next-prize"><span>Следваща Награда (Топ 50)</span><span>€10 фрийбет</span></div>
         </div>
 
         <!-- the leaders: top 3 on the lobby's podium (the prize pictures were tried on it and
              taken off again at the user's request), then 4-13 and the five players around me: 15 rows (the user's choice) -->
         <div class="card rank-card">
           <div class="rank-card__head">
-            <h2 class="card__title">Топ играчи</h2>
+            <h2 class="card__title">Класиране</h2>
             <p class="rank-card__meta">13 083 играчи</p>
           </div>
           <div class="rank-podium">
@@ -304,12 +289,15 @@
         <!-- prizes: the lobby's awards and prize-table (273:8598), with my tier marked -->
         <div class="card rank-card">
           <div class="rank-card__head">
-            <h2 class="card__title">Награди за полусезона</h2>
+            <h2 class="card__title">Награди за полусезона:</h2>
           </div>
-          <div class="rank-awards">
-            <div class="rank-award"><img src="assets/lobby-main/awards-halfseason-1st.png" alt="" loading="lazy"><p>1-во място</p></div>
-            <div class="rank-award"><img src="assets/lobby-main/awards-halfseason-2nd.png" alt="" loading="lazy"><p>2-ро място</p></div>
-            <div class="rank-award"><img src="assets/lobby-main/awards-halfseason-3rd.png" alt="" loading="lazy"><p>3-то място</p></div>
+          <div class="awards-podium">
+            <div class="awards">
+              <span class="awards__place awards__place--2"><img src="assets/lobby-main/awards-halfseason-2nd.png" alt="2-ро място" loading="lazy"></span>
+              <span class="awards__place awards__place--1"><img src="assets/lobby-main/awards-halfseason-1st.png" alt="1-во място" loading="lazy"></span>
+              <span class="awards__place awards__place--3"><img src="assets/lobby-main/awards-halfseason-3rd.png" alt="3-то място" loading="lazy"></span>
+            </div>
+            <img class="podium" src="assets/lobby-main/podium.png" alt="">
           </div>
           <div class="prize-table">
             <div class="prize-table__head"><span>Позиция:</span><span>Награда:</span></div>
@@ -326,16 +314,16 @@
         </div>
 
         <!-- my tie-break numbers, in the order the rules use them (official rules §6) -->
-        <div class="card rank-card">
+        <div class="card rank-card rank-card--ties">
           <div class="rank-card__head">
-            <h2 class="card__title">При равни точки</h2>
+            <h2 class="card__title">При равни резултати печели:</h2>
           </div>
-          <p class="rules-lead">Тези три твои числа решават кой е по-напред, в този ред. Ако и те са равни, решава жребий.</p>
-          <div class="rank-ties">
-            <div class="rank-tie"><span class="rank-tie__order">1</span><p class="rank-tie__value">1</p><p class="rank-tie__label">Точни резултати</p><p class="rank-tie__hint">повече печели</p></div>
-            <div class="rank-tie"><span class="rank-tie__order">2</span><p class="rank-tie__value">3</p><p class="rank-tie__label">Познати изходи</p><p class="rank-tie__hint">повече печели</p></div>
-            <div class="rank-tie"><span class="rank-tie__order">3</span><p class="rank-tie__value">0<span>т.</span></p><p class="rank-tie__label">Бонус от козове</p><p class="rank-tie__hint">по-малко печели</p></div>
-          </div>
+          <ol class="tie-steps">
+            <li><span class="tie-steps__num">1</span><p><b>Точки</b><span>Играчът с <strong>повече</strong> точки.</span></p></li>
+            <li><span class="tie-steps__num">2</span><p><b>Точни Резултати</b><span>Играчът с <strong>повече</strong> познати точни резултати.</span></p></li>
+            <li><span class="tie-steps__num">3</span><p><b>Познати Изходи</b><span>Играчът с <strong>повече</strong> познати изходи.</span></p></li>
+            <li><span class="tie-steps__num">4</span><p><b>Бонус Точки от Козове</b><span>Играчът с <strong>по-малко</strong> бонус точки от козове.</span></p></li>
+          </ol>
           <a class="rules-more" href="rules.html" data-open-rules="5">Виж пълното правило <span class="season__chevron"><img src="assets/lobby-main/chevron-right.svg" alt=""></span></a>
         </div>
       </div>

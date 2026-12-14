@@ -6660,3 +6660,115 @@ html.ach-sheet-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .ach-sheet__panel, .ach-sheet__backdrop { transition: none; }
 }
+
+/* ===================================================================
+   Класиране, Figma "6.1 - Ranking / Season" (646:28819) and "6.2 - … / Half Season" (646:29186)
+   =================================================================== */
+/* the place: a small "#" at the foot, before the number (646:30040) */
+.history-stat__unit--pre { justify-content: flex-start; }
+
+/* next-prize (646:30180) */
+.rank-next-prize {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: -2px; /* 10px under the stats (the card's rows are 12 apart) */
+  white-space: nowrap;
+}
+
+.rank-next-prize span {
+  flex: 1 0 0;
+  min-width: 0;
+  overflow: hidden;
+  color: #929295;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-overflow: ellipsis;
+}
+
+.rank-next-prize span + span {
+  flex: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* the prizes card: the lobby's awards-podium, centred, 20px under the title */
+.rank-card .awards-podium {
+  align-self: center;
+  margin-top: 8px;
+}
+
+/* game-info-panel, State=Steps (671:27794): numbered steps joined by a gold line */
+.tie-steps {
+  display: flex;
+  flex-direction: column;
+  margin: -2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tie-steps li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tie-steps li:not(:last-child) { align-items: flex-start; }
+
+.tie-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  bottom: 0;
+  left: 14.5px;
+  width: 1px;
+  background: #f5d58459;
+}
+
+.tie-steps li:not(:first-child):not(:last-child)::after,
+.tie-steps li:last-child::after {
+  content: none;
+}
+
+.tie-steps__num {
+  box-sizing: border-box;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #f5d58459;
+  border-radius: 50px;
+  background: #0000004d;
+  color: #f5d584;
+  font: 800 13px/13px Montserrat, sans-serif;
+}
+
+.tie-steps p {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 0;
+  color: #929295;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.tie-steps b {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.tie-steps strong { color: #ffffff; font-weight: 500; }
