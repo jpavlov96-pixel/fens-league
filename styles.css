@@ -5487,3 +5487,262 @@ html.predict-sheet-open body { overflow: hidden; }
    picker's white names */
 .trumps--picker.trumps--used .trump__name { color: #434343; }
 .trumps--picker.trumps--used .trump__info { color: #929295; }
+
+/* =====================================================================================
+   How to Play: Figma section "How to Play" (992:36427), component how-to-play_variant 4,
+   components/how-to-play.js. A bottom sheet (modal, 3px top border) with the handle 8px above
+   it, over the dimmed page. Its height follows the step (Figma 577 / 647 / 567, handle
+   included); only the animation box changes size. Opening and step changes use the user's
+   preview timings (sheet 0.55s cubic-bezier(.32,.72,0,1), steps cross-fade 0.45s).
+   ===================================================================================== */
+.htp {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.htp[hidden] { display: none; }
+
+html.htp-open,
+html.htp-open body { overflow: hidden; }
+
+.htp__backdrop {
+  position: absolute;
+  inset: 0;
+  background: #000000bf;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.htp__panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%; /* follows the screen width, like the other sheets */
+  height: 577px;
+  transform: translateY(100%);
+  transition: transform 0.55s cubic-bezier(0.32, 0.72, 0, 1), height 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.htp.is-open .htp__backdrop { opacity: 1; }
+.htp.is-open .htp__panel { transform: translateY(0); }
+
+/* handle */
+.htp__handle {
+  flex-shrink: 0;
+  width: 155px;
+  height: 4px;
+  border-radius: 77px;
+  background: #bdbdbd;
+  opacity: 0.75;
+}
+
+/* modal */
+.htp__sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border-top: 3px solid #5c5c5c;
+  border-radius: 12px 12px 0 0;
+  background: #161616;
+  overflow: hidden;
+}
+
+/* content-top */
+.htp__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 10px 20px;
+}
+
+/* header */
+.htp__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* back-icon-btn */
+.htp__back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffffff14;
+  border-radius: 100px;
+  background: linear-gradient(180deg, #ffffff1f 0%, #ffffff0a 100%);
+}
+
+.htp__heading {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: normal;
+  color: #fff;
+  white-space: nowrap;
+  font-feature-settings: "locl" 0;
+}
+
+/* visual-animation: 355 wide, its height per step; the step's animation is centred in it */
+.htp__visual {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  height: 250px;
+  transition: height 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.htp__stage {
+  position: relative;
+  width: 355px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.htp__layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.htp__layer.is-on { opacity: 1; }
+
+.htp__ill {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* the animation's layers, placed and moved by the script */
+.htp__n {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+
+.htp__n > img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.htp__tx {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* pagination */
+.htp__dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.htp__dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: #ffffff1a;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.htp__dots span.is-active {
+  width: 30px;
+  background: #f5d685;
+}
+
+/* content-bot */
+.htp__bot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  margin-top: auto;
+  padding: 30px 10px 20px;
+  border: 1px solid #ffffff0d;
+  border-bottom: 0;
+  border-radius: 40px 40px 0 0;
+  background: #ffffff08;
+}
+
+/* step-content */
+.htp__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  font-family: "Montserrat", sans-serif;
+  font-style: italic;
+  text-align: center;
+  font-feature-settings: "locl" 0;
+}
+
+.htp__title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 24px;
+  color: #fff;
+}
+
+.htp__text {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+  color: #acacac;
+}
+
+/* primary-btn (Large) */
+.htp__next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 42px;
+  border: 1px solid #ffffff26;
+  border-radius: 60px;
+  background: #19b14e;
+  filter: drop-shadow(0 0 3px #19b14ebf);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: normal;
+  color: #fff;
+  text-shadow: 0 0 3px #00000059;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .htp__panel, .htp__visual, .htp__layer { transition-duration: 0.01s; }
+}

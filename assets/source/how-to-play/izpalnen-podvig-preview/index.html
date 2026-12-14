@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Last Fan – Изпълнен подвиг (превю)</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#phone{position:absolute;left:50%;top:50%;width:375px;height:812px;transform-origin:50% 50%;overflow:hidden;background:#000;cursor:pointer}
+.bg{position:absolute;left:0;top:0;width:375px;height:812px;display:block}
+.ill{position:absolute;transform-origin:0 0}
+.n{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity}
+.n>img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#hint{position:fixed;left:0;right:0;bottom:10px;text-align:center;color:#777;font:12px -apple-system,Helvetica,Arial,sans-serif;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="phone"></div>
+<div id="hint">Докосни екрана, за да пуснеш анимацията отново</div>
+<script src="data.js"></script>
+<script>
+(function(){
+const EASE={LINEAR:'linear',EASE_IN:'cubic-bezier(.42,0,1,1)',EASE_OUT:'cubic-bezier(0,0,.58,1)',EASE_IN_AND_OUT:'cubic-bezier(.42,0,.58,1)',EASE_IN_BACK:'cubic-bezier(.3,-.05,.7,-.5)',EASE_OUT_BACK:'cubic-bezier(.45,1.45,.8,1)',EASE_IN_AND_OUT_BACK:'cubic-bezier(.7,-.4,.4,1.4)',GENTLE:'cubic-bezier(.33,1.18,.55,1)',QUICK:'cubic-bezier(.2,1.1,.4,1)',BOUNCY:'cubic-bezier(.3,1.55,.5,1)',SLOW:'cubic-bezier(.3,1.08,.5,1)',INSTANT:'linear'};
+const S=window.STEP, phone=document.getElementById('phone');
+function fit(){ const k=Math.min(innerWidth/375,(innerHeight-30)/812); phone.style.transform='translate(-50%,-50%) translate(0,-12px) scale('+k+')'; }
+addEventListener('resize',fit); fit();
+const ctr=(x,y,w,h,r)=>{ const t=-r*Math.PI/180, c=Math.cos(t), sn=Math.sin(t); return [x+w/2*c-h/2*sn, y+w/2*sn+h/2*c]; };
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const bg=document.createElement('img'); bg.className='bg'; bg.src=S.bg; phone.appendChild(bg);
+const ill=document.createElement('div'); ill.className='ill'; ill.style.left=S.inst.x+'px'; ill.style.top=S.inst.y+'px'; ill.style.width=S.w+'px'; ill.style.height=S.h+'px'; ill.style.transform='scale('+S.inst.k+')'; phone.appendChild(ill);
+const P=S.P, els=[];
+S.nodes.forEach((N,i)=>{
+  const isLeaf=!S.nodes.some(m=>m.p===i);
+  const d=document.createElement('div'); d.className='n';
+  (N.p<0?ill:els[N.p].el).appendChild(d);
+  if(N.c){ d.style.overflow='hidden'; if(N.r) d.style.borderRadius=N.r+'px'; }
+  const first=N.st.find(s=>s&&s!==0); const base=first?[first[2],first[3]]:[1,1]; const imgs={};
+  [...new Set(N.st.filter(s=>s&&s[7]>=0).map(s=>s[7]))].forEach(id=>{ const f=S.files[id], im=S.imgs[id]; if(!f||!im) return; const w0=im[5], h0=im[6];
+    const e=document.createElement('img'); e.src=f;
+    if(isLeaf){ const sx=base[0]/w0, sy=base[1]/h0; e.style.left=(-P*sx)+'px'; e.style.top=(-P*sy)+'px'; e.style.width=((w0+2*P)*sx)+'px'; e.style.height=((h0+2*P)*sy)+'px'; }
+    else { e.style.left=(-P/w0*100)+'%'; e.style.top=(-P/h0*100)+'%'; e.style.width=((w0+2*P)/w0*100)+'%'; e.style.height=((h0+2*P)/h0*100)+'%'; }
+    e.style.opacity=0; d.appendChild(e); imgs[id]=e; });
+  if(N.p<0){ d.style.width=S.w+'px'; d.style.height=S.h+'px'; }
+  els.push({el:d,N,isLeaf,base,imgs});
+});
+function apply(v,dur,ease){ const tr=dur>0?ease:null;
+  els.forEach(o=>{ const s=o.N.st[v], d=o.el;
+    d.style.transition=tr?`transform ${dur}s ${tr}, opacity ${dur}s ${tr}, width ${dur}s ${tr}, height ${dur}s ${tr}`:'none';
+    for(const id in o.imgs) o.imgs[id].style.transition=tr?`opacity ${dur}s ${tr}`:'none';
+    if(!s){ d.style.opacity=0; return; }
+    const [x,y,w,h,r,op,z,img]=s;
+    if(o.N.p<0){ d.style.opacity=1; }
+    else if(o.isLeaf){ d.style.width=o.base[0]+'px'; d.style.height=o.base[1]+'px'; const c=ctr(x,y,w,h,r); d.style.transformOrigin=(o.base[0]/2)+'px '+(o.base[1]/2)+'px'; d.style.transform=`translate(${c[0]-o.base[0]/2}px,${c[1]-o.base[1]/2}px) rotate(${-r}deg) scale(${w/o.base[0]},${h/o.base[1]})`; d.style.opacity=op; }
+    else { d.style.width=w+'px'; d.style.height=h+'px'; const c=ctr(x,y,w,h,r); d.style.transformOrigin='50% 50%'; d.style.transform=`translate(${c[0]-w/2}px,${c[1]-h/2}px) rotate(${-r}deg)`; d.style.opacity=op; }
+    d.style.zIndex=z; for(const id in o.imgs) o.imgs[id].style.opacity=(+id===img)?1:0; });
+}
+let token=0;
+async function play(){ const my=++token; let cur=S.inst.start; apply(cur,0); await sleep(60); const seen=new Set();
+  while(my===token){ const re=S.re[cur]; if(!re||(S.once&&seen.has(cur))) break; seen.add(cur);
+    await sleep(re[1]*1000); if(my!==token) return;
+    const nx=re[0], dur=re[3]==='INSTANT'?0:re[2]; apply(nx,dur,re[4]?`cubic-bezier(${re[4].join(',')})`:(EASE[re[3]]||'linear')); cur=nx; await sleep(Math.max(dur*1000,16)); }
+  if(my===token&&S.loopGap!=null){ await sleep(S.loopGap*1000); if(my===token) play(); } }
+phone.onclick=()=>play();
+Promise.all([...document.images].map(im=>im.decode?im.decode().catch(()=>{}):0)).then(()=>setTimeout(play,300));
+})();
+</script>
+</body>
+</html>
